@@ -19,7 +19,7 @@ WESL is designed for anyone writing shaders in WGSL. It is language- and framewo
 
 Check out the [Getting Started](Getting-Started) page for installation instructions and an introduction to the language extensions. (Coming soon)
 
-Visit the [Code Examples](Code-Examples) for demos of WESL usage.
+Visit the [Code Examples](Code-Examples) for demos of WESL usage. (Coming soon)
 
 For a more detailed explanation of the various extensions, visit the [Reference](Reference) page. (Coming soon)
 
