@@ -1,8 +1,11 @@
 # Installation Instructions
 
-[]
-
 ## Using the standalone Command-Line tool
+
+(TODO)
+
+
+## Integrating WESL in a typescript project
 
 (TODO)
 
@@ -13,10 +16,6 @@
 (TODO)
 
 ### with `bevy`
-
-(TODO)
-
-## Integrating WESL in a typescript project
 
 (TODO)
 
