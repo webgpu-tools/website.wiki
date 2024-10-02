@@ -25,6 +25,6 @@ You can help out by filling issues, or pull requests.
 
 # Contributing to the third-party tools
 
-(TODO) LSP
-(TODO) Tree-Sitter
+* (TODO) LSP
+* (TODO) Tree-Sitter
 
