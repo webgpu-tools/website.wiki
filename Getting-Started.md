@@ -19,7 +19,7 @@ Wesl can be operated in a few different ways:
 * Compile a shader: `wesl compile <path/to/shader.wesl>`
 * Type `wesl --help` or visit the crate documentation (coming soon) for more configuration options.
 
-## Using WESL at compile-time
+## Using `wesl-rs` at compile-time
 * Add [wesl-rs][2] to your build-dependencies: `cargo add --git https://github.com/wgsl-tooling-wg/wesl-rs --build wesl`
 * Create the file `build.rs` right next to your `Cargo.toml`.
 * Paste this content:
@@ -35,7 +35,7 @@ Wesl can be operated in a few different ways:
   const shader_string = include_wesl!("my_shader");
   ```
 
-## Using WESL at run-time
+## Using `wesl-rs` at run-time
 * Add [wesl-rs][2] to your dependencies: `cargo add --git https://github.com/wgsl-tooling-wg/wesl-rs wesl`
 * Place your shader in `src/shaders/main.wesl`.
 * Paste this code where you want to access your shader string in Rust code:
@@ -88,7 +88,7 @@ fn main() {
 ## `@if` attribute
 
 The `@if(condition)` attribute makes the following element optionally included in the final shader, depending on the `condition`.
-The `condition` is made of feature flags which are set when you invoke the linker ([wesl-js][1] or [wesl-rs]).
+The `condition` is made of feature flags which are set when you invoke the linker ([wesl-js][1] or [wesl-rs][2]).
 
 ```rs
 @if(debug_mode && !raytracing_disabled) // attributes on top-level declarations 
@@ -101,7 +101,7 @@ alias point = vec3f;
 
 struct Line {
     start_point: point, end_point: point,
-    @if(colored) color: vec4f,
+    @if(colored) color: vec4f, // attributes on struct members
 }
 
 fn fibonacci(n: u32) {
