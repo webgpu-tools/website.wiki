@@ -1,4 +1,4 @@
-## Publishing a package to [npm][1]
+## Publishing a package to [npm.js][1]
 
 (TBD)
 
