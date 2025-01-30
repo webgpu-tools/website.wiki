@@ -2,7 +2,7 @@
 
 **Welcome to the user-friendly documentation page for WESL! 👋**
 
-*This documentation is aimed at those who want to learn how to use WESL.*
+*This documentation is aimed at those who want to learn how to use WESL. The technical specification is available [on the main repo](https://github.com/wgsl-tooling-wg/wesl-spec).*
 
 ## What is WESL?
 
@@ -13,7 +13,7 @@ WESL is:
 
 ## Who is it for?
 
-WESL is designed for anyone writing shaders in WGSL. It is language- and framework-agnostic, with implementations available for Rust and TypeScript. It supports frameworks such as Bevy and Use.GPU.
+WESL is designed for anyone writing shaders in WGSL. It is language- and framework-agnostic, with implementations available for **Rust** and **TypeScript**. It is designed to inter-operate with frameworks such as **Bevy**, **Use.GPU**, **TypeGPU**.
 
 ## How to use it?
 
