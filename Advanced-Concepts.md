@@ -6,6 +6,10 @@
 
 (TBD)
 
+## Virtual modules and the `constant` module
+
+(TBD)
+
 ## Incremental Conditional Translation
 
 (TBD)
