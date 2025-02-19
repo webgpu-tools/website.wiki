@@ -1,6 +1,7 @@
 # For End-Users
 * ### [Home - Welcome! 👋](Home)
-* ### [Getting Started](Getting-Started)
+* ### [Getting Started (Rust)](Getting-Started-(Rust))
+* ### [Getting Started (JavaScript)](Getting-Started-(JavaScript))
 * ### [Authoring Shaders](Authoring-Shaders)
 * ### [Authoring Packages](Authoring-Packages)
 * ### [Advanced Concepts](Advanced-Concepts)
