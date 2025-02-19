@@ -1,8 +1,9 @@
 # For End-Users
 * ### [Home - Welcome! 👋](Home)
 * ### [Getting Started](Getting-Started)
-* ### [Advanced Concepts](Advanced-Concepts)
+* ### [Authoring Shaders](Authoring-Shaders)
 * ### [Authoring Packages](Authoring-Packages)
+* ### [Advanced Concepts](Advanced-Concepts)
 * ### [Examples](Code-Examples)
 * ### [Reference](Reference)
 
