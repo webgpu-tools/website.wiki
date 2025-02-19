@@ -118,6 +118,8 @@ You can place attributes on declarations (functions, structs, variables, etc.), 
 
 # Next Steps
 
+Visit the [Authoring Shaders](Authoring-Shaders) page to learn how to write your first WESL shaders.
+
 Visit the [Reference](Reference) page for the complete documentation of WESL Extensions.
 
 
