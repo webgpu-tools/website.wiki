@@ -46,6 +46,10 @@ fn main() {
 }
 ```
 
+## Shader entrypoints and co.
+
+We recommend putting shader entrypoints and pipeline overridable constants in the root module. This ensures that they do not get mangled.
+
 ## `@if` attribute
 
 The `@if(condition)` attribute makes the following element optionally included in the final shader, depending on the `condition`.
