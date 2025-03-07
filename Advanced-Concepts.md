@@ -1,8 +1,8 @@
 ## Mangling
 
-*reference: [NameMangling.md](https://github.com/wgsl-tooling-wg/wesl-spec/blob/main/NameMangling.md)*
+*Also see the [Name Mangling](https://github.com/wgsl-tooling-wg/wesl-spec/blob/main/NameMangling.md) section of the spec*
 
-[Name Mangling](https://en.wikipedia.org/wiki/Name_mangling) is a compiler practice of renaming declarations to avoid conflicts when two declarations have the same name.
+Name mangling is a [common compiler practice](https://en.wikipedia.org/wiki/Name_mangling) of renaming declarations to avoid conflicts when two declarations have the same name.
 Don't be surprised if you see functions and structs be renamed in the WGSL output!
 WESL renames *all* declarations, except those in the root module (because they are exposed in the host code, as function entry-points, bindings and overrides).
 
