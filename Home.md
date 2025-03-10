@@ -21,7 +21,7 @@ Check out the [Getting Started](Getting-Started) page for installation instructi
 
 Visit the [Code Examples](Code-Examples) for demos of WESL usage. (Coming soon)
 
-Try WESL online in the [WESL Playground](https://wesl.thissma.fr/)
+Try WESL online in the [WESL Playground](https://play.wesl-lang.dev)
 
 For a more detailed explanation of the various extensions, visit the [Reference](Reference) page. (Coming soon)
 
