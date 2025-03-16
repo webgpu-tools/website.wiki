@@ -5,7 +5,7 @@ Wesl can be operated in a few different ways:
 * At build-time, using a [Vite Plugin][3] (JavaScript) or a [Build Script][4] (Rust).
 * At run-time, using the linker libraries.
 
-[wesl-rs][2] documentation: (TODO link)
+[wesl-rs][2] documentation: https://docs.rs/wesl/
 
 # Using the standalone CLI
 
