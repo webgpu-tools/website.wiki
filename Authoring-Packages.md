@@ -1,10 +1,11 @@
 ## Publishing a package to [npm.js][1]
 
 [Use wesl-packager](https://github.com/wgsl-tooling-wg/wesl-js/tree/main/tools/packages/wesl-packager)
+### lib.wesl
+(TBD)
+
 
 ## Publishing a package to [crates.io][2]
-
-(TDB)
 
 
 

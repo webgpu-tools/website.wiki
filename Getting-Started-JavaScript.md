@@ -1,72 +1,171 @@
-WESL is designed to work with both **Rust** and **JavaScript**. We have two distinct implementations for these languages, [wesl-rs][2] and [wesl-js][1].
+## Quick Start
 
-Wesl can be operated in a few different ways:
-* Using the standalone Command-Line tool to generate WGSL files.
-* At build-time, using a [Vite Plugin][3] (JavaScript) or a [Build Script][4] (Rust).
-* At run-time, using the linker libraries.
+Here's typical setup for a front end application using [wesl] and [wesl-plugin]/**vite** .
 
-[wesl-js][1] documentation: https://github.com/wgsl-tooling-wg/wesl-js?tab=readme-ov-file#wesl
+#### Install
 
-# Using `wesl-js` with a plugin
-* Add the [wesl-js][1] dependencies
-  ```sh
-  npm install wesl
-  npm install -D wesl-plugin
-  ```
-* Add the plugin to `vite.config.ts` 
-  ```ts
-  import weslPlugin from "wesl-plugin/vite";
-  import { linkBuildExtension } from "wesl-plugin";
+```sh
+npm install wesl                      # for runtime linking
+npm install --save-dev wesl-plugin    # for bundler integration
+```
 
-  export default {
-    plugins: [ 
-      weslPlugin({ extensions: [linkBuildExtension] }) 
-    ],
-  };
-  ```
+#### Configure Vite
 
-* Place your shader in `shaders/main.wesl`.
-* Paste this code to use your shader:
-  ```rs
-  import mainWesl from "../shaders/main.wesl?link";
+```ts
+/// vite.config.ts
+import viteWesl from "wesl-plugin/vite";
+import { linkBuildExtension } from "wesl-plugin";
 
-  const linked = await link({ ...mainWesl });
-  const shader = linked.createShaderModule(device, {});
-  ```
+export default {
+  plugins: [viteWesl({ extensions: [linkBuildExtension] })],
+};
+```
 
-# Using `wesl-js` at run-time
-* Add [wesl-js][1] dependency: `npm install wesl`
-* Place your shader in `shaders/main.wesl`.
-* Paste this code to use your shader:
-  ```js
-  import { link } from "wesl";
+#### Link at Runtime
 
-  // fetch the wesl code, this depends on your target platform
+```ts
+import { link, createWeslDevice } from "wesl";
+import appWesl from "../shaders/app.wesl?link";
 
-  const shaderCode = await link({
-    weslSrc: {
-      "main.wesl": mainWeslString,
-    },
-  });
+async function example() {
+  const device = createWeslDevice(await navigator.gpu.requestAdapter()); 
+  const linked = await link(appWesl);
+  const shaderModule = linked.createShaderModule(device, {});
+}
+```
 
-  const shader = shaderCode.createShaderModule(device, {});
-  ```
+### Other Build Environments
 
-# Using the standalone CLI
+WESL is easy to integrate into a diverse variety of JavaScript/TypeScript
+build environments.
+See [JavaScript Builds](JavasScript-Builds) .
 
-[Check out the CLI documentation](https://github.com/wgsl-tooling-wg/wesl-js/tree/main/tools/packages/wesl-link)
+## Default Project Organization
 
-# Next Steps
+`./wesl.toml` - optional project configuration file
 
-Visit the [Authoring Shaders](Authoring-Shaders) page to learn how to write your first WESL shaders.
+`./shaders` - default location for .wesl and .wgsl files.
 
-Visit the [Reference](Reference) page for the complete documentation of WESL Extensions.
+## wesl.toml
 
+Customize configuration for your project by creating a `wesl.toml` file
+in the same directory as `package.json`.
+Here's an example:
 
-[1]: https://github.com/wgsl-tooling-wg/wesl-js
-[2]: https://github.com/wgsl-tooling-wg/wesl-rs
-[3]: https://vite.dev/guide/using-plugins.html
-[4]: https://doc.rust-lang.org/cargo/reference/build-scripts.html
-[5]: https://bevyengine.org/
-[6]: https://www.npmjs.com/
-[7]: https://crates.io/
+```toml
+/// wesl.toml
+weslFiles = [ "./shaders/**/*.w[eg]sl" ]
+weslRoot = "./shaders" 
+dependencies = ["random_wgsl"]
+```
+
+`wesl.toml` settings below. All settings are optional.
+A `wesl.toml` is not required if the default setting are sufficient.
+
+- **weslFiles** - an array of globs locating shader files.
+
+  _default_ `weslFiles = [ "./shaders/**/*.w[eg]sl" ]`
+
+- **weslRoot** - ignored prefix for shader module paths.
+
+  `import` statements inside wesl files use module paths (with `::` separators).
+  The module paths are mapped directly from shader file paths
+  skipping past the `weslRoot`.
+
+  _default_ `weslRoot = [ "./shaders" ]`
+
+- **dependencies** - list of npm package names for shader dependencies
+
+  All dependencies should also be listed in `package.json`.
+  Only direct dependencies should be listed.
+
+  _default_ - `dependencies = []`
+
+`wesl.toml` is used by development tools like the [wesl-plugin], [wesl-packager],
+and the forthcoming WESL language server.
+
+## Runtime Linking Options
+
+The `link()` API enables runtime control of WESL shader transpilation.
+
+Runtime linking options allow for adapting shaders to user application environments:
+
+- Tune shaders based on runtime checks of GPU capabilities
+- Customize shaders according on web application settings
+- Augment shaders with frameworks that dynamically generate shader fragments,
+- Extend the linker itself with [wesl-js extensions](wesl-js-extensions)
+
+#### Conditions
+
+To set a condition for use in `@if` [conditional translation],
+pass a `conditions` option to `link()` with boolean values for the conditions.
+Unset conditions are presumed falsy.
+
+```ts
+    /// main.ts
+    import appWesl from "../shaders/app.wesl?link";
+
+    link({...appWesl, conditions: { MOBILE: true }});
+```
+
+```ts
+    /// app.wesl
+    @if(MOBILE) var size = 8;
+```
+
+#### Runtime Constants
+
+To inject constants from JavaScript/TypeScript for WESL shader compilation,
+pass a `constants` option to `link()` with string or numeric values for the constants.
+WESL shaders can use the constants by importing from the `constants` virtual module.
+
+```ts
+    /// main.ts
+    link({..., constants: { NumLights: 7 }});
+```
+
+```ts
+    /// app.wesl
+    var<private> lights: array<vec3f, constants::NumLights>;
+```
+
+#### Virtual Modules
+
+To use a function that generates WESL/WGSL shader code from JavaScript at runtime,
+use the `virtualLibs` option.
+Pass a record with the name of the virtual module as a key,
+and the generating function as a value.
+
+```ts
+    /// main.ts
+    link({..., virtualLibs: { MyCustom: () => "fn custom() {}" }});
+```
+
+```ts
+    /// app.wesl
+    import MyCustom::custom;
+
+    fn example() {
+      custom();
+    }
+```
+
+#### Custom Extensions
+
+To plug in a custom extension that extends the linker itself with a WeslJsPlugin,
+use the `config` option.
+
+```ts
+    /// main.ts
+    link({..., config: { plugins: bindingStructsPlugin() }});
+```
+
+#### Runtime Linking Details
+
+See [LinkParams](https://js.wesl-lang.dev/interfaces/LinkParams) for further details
+on runtime linking options.
+
+[wesl]: https://www.npmjs.com/package/wesl
+[wesl-plugin]: https://www.npmjs.com/package/wesl-plugin
+[wesl-packager]: https://www.npmjs.com/package/wesl-packager
+[conditional translation]: https://wesl-lang.dev/docs/Reference.html#conditional-translation
