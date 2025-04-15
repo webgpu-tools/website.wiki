@@ -1,5 +1,24 @@
-WESL is designed to work with both JavaScript and Rust. We have two distinct implementations for these languages, [wesl-js](https://github.com/wgsl-tooling-wg/wesl-js) and [wesl-rs](https://github.com/wgsl-tooling-wg/wesl-rs).
+### Learning WESL
 
-Go to [Getting Started (Rust)](Getting-Started-Rust) or [Getting Started (JavaScript)](Getting-Started-JavaScript).
+WESL is very similar to [WGSL], the WebGPU shading language.
+See [Authoring Shaders](Authoring-Shaders)
+for resources to learn about WGSL and the WESL additions.
 
-_If you are not a JavaScript or Rust developper:_ Come and talk to us on [Discord](https://discord.gg/5UhkaSu4dt) or open an issue on [wesl-spec](https://github.com/wgsl-tooling-wg/wesl-spec/issues/new). We'll be happy to study your use-case and help you setup WESL in your workflow.
+### Using WESL Tools and Libraries
+
+WESL is transpiled by tools or libraries into WGSL for use in WebGPU.
+We have distinct implementations of WESL
+designed for **Rust** and **JavaScript/TypeScript** applications.
+For documentation describing typical build environments, see:
+- [Getting Started (Rust)](Getting-Started-Rust)
+- [Getting Started (JavaScript)](Getting-Started-JavaScript)
+
+If you are not a JavaScript/TypeScript or Rust developer,
+or if your build environment is unusual,
+come and talk to us on [Discord](https://discord.gg/5UhkaSu4dt)
+or open an issue on
+[wesl-spec](https://github.com/wgsl-tooling-wg/wesl-spec/issues/new).
+The WESL tools are flexible and embeddable.
+We'll be happy to help you setup WESL in your workflow.
+
+[WGSL]: https://www.w3.org/TR/WGSL
