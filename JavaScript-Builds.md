@@ -34,7 +34,7 @@ The WESL plugin takes two options:
 
   - **linkBuildExtension** - for linking at runtime.
 
-    import `?link` in JavaScript/TypeScript programs
+    import with the `?link` suffix in JavaScript/TypeScript programs
     to conveniently assemble shader files and libraries for linking at runtime.
     Reads the `wesl.toml` file to find local shader files and libraries.
 
@@ -42,7 +42,7 @@ The WESL plugin takes two options:
 
   - **staticBuildExtension** - for linking at build time.
 
-    import `?static` in JavaScript/TypeScript programs to
+    import with the `?static` suffix in JavaScript/TypeScript programs to
     link shader files at build time.
     Reads the `wesl.toml` file to find local shader files and libraries,
 
@@ -68,14 +68,13 @@ Configuration varies by bundler of course. Here's a vite example:
 ### Controlling Dynamic Linking
 
 The `link()` API enables runtime control of WESL shader transpilation.
-
 See [Runtime Linking Options](Getting-Started-JavaScript#runtime-linking-options)
 
 ### Controlling Static Bundler Builds
 
 To link statically at build time when using a JavaScript bundler,
 [configure](#configure-your-bundler) the staticBuildExtension
-and then import from `?static in JavaScript or TypeScript:
+and then import with the `?static` suffix in JavaScript or TypeScript:
 
 ```ts
 import wgsl from "./shaders/app.wesl?static";
@@ -92,7 +91,7 @@ import wgsl from "./shaders/app.wesl MOBILE=true FUN ?static";
 
 See the
 [unbundled example](
-  https://github.com/wgsl-tooling-wg/wesl-js/blob/master/tools/examples/wesl-unbundled)
+  https://github.com/wgsl-tooling-wg/wesl-js/blob/master/tools/examples/wesl-unbundled).
 
 ## No Bundler Static Linking
 
