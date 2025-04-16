@@ -4,7 +4,7 @@
 - ### [Getting Started (Rust)](Getting-Started-Rust)
 - ### [Getting Started (JavaScript)](Getting-Started-JavaScript)
 - ### [Writing Shaders](Writing-Shaders)
-- ### [Authoring Packages](Authoring-Packages)
+- ### [Publishing Packages](Publishing-Packages)
 - ### [Advanced Concepts](Advanced-Concepts)
 - ### [Examples](Code-Examples)
 - ### [Reference](Reference)
