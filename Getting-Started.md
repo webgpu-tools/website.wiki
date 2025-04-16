@@ -1,7 +1,7 @@
 ### Learning WESL
 
 WESL is very similar to [WGSL], the WebGPU shading language.
-See [Authoring Shaders](Authoring-Shaders)
+See [Writing Shaders](Writing-Shaders)
 for resources to learn about WGSL and the WESL additions.
 
 ### Using WESL Tools and Libraries

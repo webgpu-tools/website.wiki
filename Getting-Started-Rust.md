@@ -43,7 +43,7 @@ Wesl can be operated in a few different ways:
 
 # Next Steps
 
-Visit the [Authoring Shaders](Authoring-Shaders) page to learn how to write your first WESL shaders.
+Visit the [Writing Shaders](Writing-Shaders) page to learn how to write your first WESL shaders.
 
 Visit the [Reference](Reference) page for the complete documentation of WESL Extensions.
 
