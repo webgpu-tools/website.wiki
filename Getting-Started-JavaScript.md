@@ -86,8 +86,18 @@ and the forthcoming WESL language server.
 
 ## Next Steps
 
-See [Runtime Linking](Javascript-Runtime-Linking) for more options
+See [Runtime Linking](JavaScript-Runtime-Linking)
+for more options to control linking at runtime.
+
+See [JavaScript Builds](JavaScript-Builds) for more ways to integrate WESL
+into your JavaScript or TypeScript project.
+
+See [WESL Features](WESL-Extensions) for shader language enhancements in WESL.
+
+See [WESL-js Examples] for example projects.
+
 
 [wesl]: https://www.npmjs.com/package/wesl
 [wesl-plugin]: https://www.npmjs.com/package/wesl-plugin
 [wesl-packager]: https://www.npmjs.com/package/wesl-packager
+[wesl-js examples]: https://github.com/wgsl-tooling-wg/wesl-js/tree/main/tools/examples
