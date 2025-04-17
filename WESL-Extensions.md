@@ -5,8 +5,8 @@ WESL adds features to WGSL:
 published to [npm][6] (JavaScript) and [crates.io][7] (Rust).
 * **Conditional Translation** is a mechanism to conditionally
 include/exclude chunks of code. Similar to `#ifdef` (C/C++) or `#[cfg]` (Rust).
-* _(experimental)_ **Const Injection**
-* _(experimental)_ **Virtual Modules**
+* **Const Injection** _(experimental)_
+* **Virtual Modules** _(experimental)_
 
 ## Module System
 
