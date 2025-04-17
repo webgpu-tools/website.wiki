@@ -1,10 +1,14 @@
 ## Mangling
 
-*Also see the [Name Mangling](https://github.com/wgsl-tooling-wg/wesl-spec/blob/main/NameMangling.md) section of the spec*
+*Sea also the [Name Mangling](https://github.com/wgsl-tooling-wg/wesl-spec/blob/main/NameMangling.md) discussion in the spec wiki*
 
-Name mangling is a [common compiler practice](https://en.wikipedia.org/wiki/Name_mangling) of renaming declarations to avoid conflicts when two declarations have the same name.
-Don't be surprised if you see functions and structs be renamed in the WGSL output!
-WESL renames *all* declarations, except those in the root module (because they are exposed in the host code, as function entry-points, bindings and overrides).
+Name mangling is a common [compiler practice](https://en.wikipedia.org/wiki/Name_mangling) of renaming declarations to avoid conflicts when two declarations have the same name.
+Don't be surprised if you see functions and structs renamed in the WGSL output.
+
+The rust implementation of WESL renames *all* declarations, except those in the root module (because they are exposed in the host code, as function entry-points, bindings and overrides).
+
+The js implementation of WESL renames only declarations that conflict, and never renames
+declarations in the root module.
 
 Consider this WESL example:
 
@@ -22,7 +26,7 @@ fn main() {
 }
 ```
 
-With name mangling, it generates this:
+With name mangling, rust WESL generates this:
 ```
 fn package_util_foo() { ... } // the `foo` funtion from util.rs gets renamed with its mangled absolute path (package::util::foo)
 
@@ -42,26 +46,28 @@ fn main() {
 When your WESL linker bundles your shader files into one final WGSL output, it may remove unused declarations.
 Unused declarations are those not accessed by any entrypoint function or `const_assert`s (recursively).
 
-In general, code stripping has no observable effect. But in rare cases, it can be the indirect cause of nasty bugs. Here are the things to keep in mind:
+In general, code stripping has no observable effect. But in rare cases,
+it can indirectly cause bugs. Here are the things to keep in mind:
 * WESL linker generally don't validate eliminated code. If an invalid function suddenly becomes used, it will trigger an error in a place you didn't expect.
 * If all imported items in a module are unused, then the module will not be loaded at all. The linker will not even check that the file exists.
 * `const_assert`s declared in function bodies are removed if the function is unused.
-* TODO: are there any other side-effects?
 
-## Virtual modules and the `constant` module
+## Virtual modules and the `constants` module
 
 *related discussion: [#74](https://github.com/wgsl-tooling-wg/wesl-spec/issues/74)*
 
 In many cases shader authors want to write generic shaders that can be specialized for different purposes and constraints. Sometimes, the specialization needs to happen at runtime (e.g., if it depends on the hardware/platform where the shader is executed). WGSL has a mechanism for such specialization: [`override` declarations](https://www.w3.org/TR/WGSL/#override-decls). But overrides do not cover all use-cases ([#74](https://github.com/wgsl-tooling-wg/wesl-spec/issues/74)).
 
-WESL has a mechanism called "Virtual Modules", which creates an importable module that does not exist on the filesystem but contains declarations defined during linker invokation. For convenience, the WESL linkers have a special API to generate a virtual module named `constant` and push const-declarations to it.
+WESL has a mechanism called "Virtual Modules", which creates an importable module that does not exist on the filesystem but contains declarations defined during linker invokation. For convenience, the WESL linkers have a special API to generate a virtual module named `constants` and push const-declarations to it.
 
 ## Incremental Conditional Translation
 
-Similarly, there are situations where you want to run the conditional compilation at runtime because the feature flags depend on the hardware/platform. 
+Similarly, there are situations where you want to run the conditional compilation at runtime because the feature flags depend on the hardware/platform.
 Linkers can help with that by running the translation in two phases:
 * At compile-time, provide only the feature flags that you can. `@if` attributes that can't be resolved are left in the output code.
 * At run-time, fully specialize the shader with the missing feature flags.
+
+Currently only the rust implementation of WESL supports incremental conditional translation.
 
 ## Behavior of `const_assert`s and directives
 
