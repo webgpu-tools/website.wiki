@@ -135,7 +135,7 @@ fn fibonacci(n: u32) {
 }
 ```
 
-The condition is a boolean expression containing: 
+The condition is a boolean expression containing:
 feature names, `&&` (and), `||` (or), `!` (not), `true` and `false`.
 
 You can place attributes on declarations (`fn`, `struct`, `var`, `const`, etc.),
@@ -149,10 +149,13 @@ See the [Conditional Translation spec](https://wesl-lang.dev/spec/ConditionalTra
 
 The linkers allow host code (Rust or TypeScript/JavaScript)
 to define shader constants.
-The constant values will be available in the module heirarchy with
+The constant values will typically be available in the module heirarchy with
 the `constants::` prefix.
 
-See [wesl-js Runtime Constants][8].
+See:
+
+* in Rust, [set_custom_resolver][11]
+* in JavaScript/TypeScript, [Runtime Constants][8]
 
 ## Virtual Modules
 
@@ -162,14 +165,14 @@ The generated code will be available in the module heirarchy with
 a custom prefix provided by the caller.
 e.g. `MyGenerated::`.
 
-See [wesl-js Virtual Modules][9].
+* in JavaScript/TypeScript, [Virtual Modules][9]
+* in Rust, [VirtualResolver][10]
 
 [1]: https://github.com/wgsl-tooling-wg/wesl-js
 [2]: https://github.com/wgsl-tooling-wg/wesl-rs
-[3]: https://vite.dev/guide/using-plugins.html
-[4]: https://doc.rust-lang.org/cargo/reference/build-scripts.html
-[5]: https://bevyengine.org/
 [6]: https://www.npmjs.com/
 [7]: https://crates.io/
 [8]: https://wesl-lang.dev/docs/JavaScript-Runtime-Linking.html#runtime-constants
 [9]: https://wesl-lang.dev/docs/JavaScript-Runtime-Linking.html#virtual-modules
+[10]: https://docs.rs/wesl/0.1.2/wesl/struct.VirtualResolver.html
+[11]: https://docs.rs/wesl/latest/wesl/struct.Wesl.html#method.set_custom_resolver
