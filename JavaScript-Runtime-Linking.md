@@ -8,6 +8,23 @@ adapted to the user's application environment:
 
 The `link()` API offers options for runtime control of WESL shader transpilation.
 
+### requestWeslDevice for Source Mapped Errors
+
+The [wesl] library includes `requestWeslDevice()` which can be optionally used
+in place of WebGPU's `GPUAdapter.requestDevice()`
+for improved error reporting.
+
+Each WebGPU implementation analyzes WGSL
+to find user errors or safety violations.
+WESL is transpiled into WGSL,
+and so it's handy to see any errors WGSL in terms of the original WESL.
+`requestWeslDevice()` returns a [WeslDevice],
+an extended WebGPU `GPUDevice`.
+A [WESLDevice] captures compilation errors from WebGPU and
+attaches the WESL source.
+
+A [WeslDevice] is as a `GPUDevice` and can be used everywhere a `GPUDevice` is used.
+
 ### Conditions
 
 To set a condition for use in `@if` [conditional translation],
@@ -79,3 +96,5 @@ See [LinkParams](https://js.wesl-lang.dev/interfaces/LinkParams) for further det
 on runtime linking options.
 
 [conditional translation]: https://wesl-lang.dev/docs/Reference.html#conditional-translation
+[wesl]: https://www.npmjs.com/package/wesl
+[WeslDevice]: https://js.wesl-lang.dev/interfaces/WeslDevice
