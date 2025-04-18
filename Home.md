@@ -45,15 +45,16 @@ as well including **Bevy**, **TypeGPU**, and **@timefold/webgpu**.
 
 A suite of convenience tools is on the way, including:
 
-- ✓ **[Bundler Plugins](https://www.npmjs.com/package/wesl-plugin)** for use with vite, rollup, webpack and other JavaScript/TypeScript bundlers.
+- ✓ **Linkers** in Rust and JavaScript/TypeScript available as libraries or command line tools.
+- ✓ **[Bundler Plugins](https://www.npmjs.com/package/wesl-plugin)** for vite, rollup, webpack and other JavaScript/TypeScript bundlers.
 - ✓ npm/cargo **Library Packaging Tools**
 for npm ([wesl-packager](https://www.npmjs.com/package/wesl-packager))
 and crates.io ([wesl-cli](https://crates.io/crates/wesl-cli)).
-- a **Language Server** for editor integration
+- a **WESL Language Server** for editor integration
 ([wgsl-analyzer](https://github.com/wgsl-analyzer/wgsl-analyzer)).
 - a **Syntax Highlighter**
-for display of code on the web ([tree-sitter-wesl](https://github.com/wgsl-tooling-wg/tree-sitter-wesl)).
-- a **Documentation Generator** for making web documentation from shader code
+for display of code on the web ([tree-sitter-wesl], [TextMate-wesl]).
+- a **Documentation Generator** for web documentation from shader code
 ([wesl_docs](https://github.com/jannik4/wesl_docs)).
 
 ## Getting Started
@@ -95,3 +96,6 @@ and [JavaScript/TypeScript](https://npmjs.com/wesl/) for details.
 WESL is still in the early stages of specification and development, so expect frequent updates. We welcome any feedback! The best way to reach us is by opening a [GitHub Issue](https://github.com/wgsl-tooling-wg/wesl-spec/issues).
 
 Join our [Discord Server](https://discord.gg/5UhkaSu4dt) to get involved or stay up to date with WESL's development. We are always open to new contributors.
+
+[TextMate-wesl]: https://github.com/wgsl-tooling-wg/wesl-spec/issues/92
+[tree-sitter-wesl]: https://github.com/wgsl-tooling-wg/tree-sitter-wesl
