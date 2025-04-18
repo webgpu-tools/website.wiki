@@ -50,11 +50,11 @@ A suite of convenience tools is on the way, including:
 - ✓ npm/cargo **Library Packaging Tools**
 for npm ([wesl-packager](https://www.npmjs.com/package/wesl-packager))
 and crates.io ([wesl-cli](https://crates.io/crates/wesl-cli)).
-- a **WESL Language Server** for editor integration
+- **WESL Language Server** for editor integration
 ([wgsl-analyzer](https://github.com/wgsl-analyzer/wgsl-analyzer)).
-- a **Syntax Highlighter**
+- **Syntax Highlighter**
 for display of code on the web ([tree-sitter-wesl], [TextMate-wesl]).
-- a **Documentation Generator** for web documentation from shader code
+- **Documentation Generator** for web documentation from shader code
 ([wesl_docs](https://github.com/jannik4/wesl_docs)).
 
 ## Getting Started
