@@ -97,6 +97,20 @@ See the
 
 See the [wesl-link] command line tool.
 
+## Using WESL Without a Package Manager
+
+###### CDN
+
+- **jsdelivr** <https://cdn.jsdelivr.net/npm/wesl/+esm>
+- **unpkg** <https://unpkg.com/wes>
+- **esm.sh** <https://esm.sh/wesl>
+
+###### Deno
+
+```sh
+deno install npm:wesl
+```
+
 [wesl]: https://www.npmjs.com/package/wesl
 [wesl-plugin]: https://www.npmjs.com/package/wesl-plugin
 [LinkParams]: https://js.wesl-lang.dev/interfaces/LinkParams
