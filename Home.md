@@ -1,4 +1,4 @@
-# WESL: Community Extended WGSL
+## WESL is Community Extended WGSL
 
 _WESL is an extended version of WebGPU's [WGSL](https://www.w3.org/TR/WGSL/#intro) shading language._
 
