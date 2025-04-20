@@ -81,7 +81,7 @@ A `wesl.toml` is not required if the default setting are sufficient.
 
   _default_ - `dependencies = []`
 
-`wesl.toml` is used by development tools like the [wesl-plugin], [wesl-packager],
+`wesl.toml` is used by development tools like the [wesl-plugin]
 and the forthcoming WESL language server.
 
 ## Next Steps
@@ -99,5 +99,4 @@ See [WESL-js Examples] for example projects.
 
 [wesl]: https://www.npmjs.com/package/wesl
 [wesl-plugin]: https://www.npmjs.com/package/wesl-plugin
-[wesl-packager]: https://www.npmjs.com/package/wesl-packager
 [wesl-js examples]: https://github.com/wgsl-tooling-wg/wesl-js/tree/main/tools/examples

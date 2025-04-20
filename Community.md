@@ -3,13 +3,13 @@
 We discuss on [Discord](https://discord.gg/5UhkaSu4dt) and on
 [GitHub](https:github.com/wgsl-tooling-wg) issues:
 
-- [Discord invite](https://discord.gg/5UhkaSu4dt)
-- [Issues: WESL design spec and docs](https://github.com/wgsl-tooling-wg/wesl-spec/issues)
+- [Discord](https://discord.gg/5UhkaSu4dt)
+- [Issues: WESL design, specification, and documentation](https://github.com/wgsl-tooling-wg/wesl-spec/issues)
 - [Issues: WESL for JavaScript/TypeScript](https://github.com/wgsl-tooling-wg/wesl-js/issues)
 - [Issues: WESL for Rust](https://github.com/wgsl-tooling-wg/wesl-rs/issues)
 
 Questions welcome, we're eager to help.
-File an issue on any of the github repos
+File an issue on any of the GitHub repos
 or ask in the [help channel](https://discord.gg/U6uCmhX5jG) on Discord.
 
 ## Make Something with WESL
@@ -19,8 +19,7 @@ We'll help share your examples with the community.
 
 Find bugs and rough spots in the tools and docs and let us know!
 
-Our [test suite] needs more cases, and the docs you're reading now can surely be improved,
-send a PR to [wesl-lang.dev] repo.
+Our [test suite] needs more cases. And the docs on [wesl-lang.dev] now can surely be improved.
 
 We also track some [community projects] for continuous integration testing and benchmarking.
 Can we add your WESL project?

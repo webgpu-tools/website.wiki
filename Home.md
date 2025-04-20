@@ -76,16 +76,15 @@ See also recent [Presentations](Presentations).
 
 You tell us! **reflection**, **generics**, **swizzles**, something else?
 
-Future features are nominated by the community.
-Use [github issues to describe ['use case'](https://github.com/wgsl-tooling-wg/wesl-spec/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22use%20case%22)
-challenges in current WGSL/WESL that we might fix.
-Or if you see an ['enhancement'](https://github.com/wgsl-tooling-wg/wesl-spec/issues?q=is:issue%20state:open%20label:enhancement) idea that you could use, please comment on
-that issue.
+Future features are nominated by the community:
+
+- Describe a ['use case'](https://github.com/wgsl-tooling-wg/wesl-spec/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22use%20case%22)
+challenge in current WGSL/WESL that we might fix in WESL.
+- Find existing ['enhancement'](https://github.com/wgsl-tooling-wg/wesl-spec/issues?q=is:issue%20state:open%20label:enhancement)
+ideas that would be useful in your projects and add a comment.
 
 The current tools also support some
 experimental features that we haven't yet tried to firm up for specification, including:
-**virtual modules** for custom code generation,
-**constant injection** for defining shader constants in rust or typescript,
 **@else** conditions, **WESL plugin extensions**, and more.
 See the documentation on individual tools
 in [Rust](https://docs.rs/wesl/latest/wesl/)
@@ -93,9 +92,11 @@ and [JavaScript/TypeScript](https://npmjs.com/wesl/) for details.
 
 ## Questions, Remarks, Complaints
 
-WESL is still in the early stages of specification and development, so expect frequent updates. We welcome any feedback! The best way to reach us is by opening a [GitHub Issue](https://github.com/wgsl-tooling-wg/wesl-spec/issues).
+WESL is still in the early stages of specification and development, so expect frequent updates. We welcome any feedback!
+The best way to reach us is by opening a [GitHub Issue].
 
 Join our [Discord Server](https://discord.gg/5UhkaSu4dt) to get involved or stay up to date with WESL's development. We are always open to new contributors.
 
 [TextMate-wesl]: https://github.com/wgsl-tooling-wg/wesl-spec/issues/92
 [tree-sitter-wesl]: https://github.com/wgsl-tooling-wg/tree-sitter-wesl
+[GitHub Issue]: https://github.com/wgsl-tooling-wg/wesl-spec/issues
