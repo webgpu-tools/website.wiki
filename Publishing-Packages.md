@@ -1,3 +1,16 @@
+## Naming Conventions
+
+- Prefer `_` (underscore) over `-` (dash) in package names.
+  Embedded `-` characters aren't allowed in WGSL and WESL identifiers
+  (it would create ambiguity with minus).
+
+- Name shader packages with a `_wgsl` suffix to make shader packages easy to find
+  when searching.
+
+- Add `keywords` `["WGSL", "WESL", "WebGPU"]`
+  in `cargo.toml` and `package.json`
+   to make packages easy to find when searching.
+
 ## Publishing a package to [npm.js]
 
 Use [wesl-packager] to gather
