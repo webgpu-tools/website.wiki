@@ -24,6 +24,7 @@ export default {
 #### Link at Runtime
 
 ```ts
+/// <reference types="wesl-plugin/suffixes" />
 import { link, createWeslDevice } from "wesl";
 import appWesl from "../shaders/app.wesl?link";
 
