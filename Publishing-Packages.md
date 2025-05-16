@@ -92,6 +92,36 @@ fn main() {
 }
 ```
 
+### wesl-packager Options
+
+The [wesl-packager] has some options:
+
+#### Location for Files
+
+- **--src**  WGSL/WESL shader files to bundle into the package, using glob syntax.
+(_default: `./shaders/*.w[eg]sl`_)
+
+- **--rootDir**  base directory containing WGSL/WESL files.
+  The source files are mapped to imports starting at the base directory.
+  (_default: `./shaders`_)
+
+- **--outDir** where to put bundled output files relative to `projectDir`
+(_default: "dist"_)
+
+- **--projectDir** directory containing package.json (_default: current directory_).
+
+#### Shader Bundling Mode
+
+- **--multiBundle**  Make a shader bundle for each source file (instead of a single
+  bundle for all shader files). (_default no-multiBundle_)
+
+#### Writing entries into Package.json
+
+- **--updatePackageJson**  write 'exports' entries into package.json (_default: no-updatePackageJson_ ]
+
+- **--exportName**  `package.json` export name for this consolidated bundle.
+This flag is ignored for multiBundle mode. (_default: "."_).
+
 ## Publishing a package to [crates.io]
 
 See rust example [here](https://github.com/wgsl-tooling-wg/wesl-rs/tree/main/examples/random_wgsl)
