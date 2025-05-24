@@ -69,12 +69,11 @@ Shader dependency versioning is handled by the package manager.
 
 #### Importing and lib.wesl
 
-npm users can then easily use the shader package. For a new package called `foo_wgsl`:
+npm package users can easily use the shader package in their own shaders.
+For a new package called `foo_wgsl`:
 
 1. `npm add foo_wgsl`
-1. add `foo_wgsl` to the `dependencies` list in the [wesl.toml] file
-1. import from the package in WESL, using the module paths in place of the relative
-file paths:
+1. import from the package in WESL, using module paths with `::` separators:
 
     ```rust
     import foo_wgsl::util::foo;  
@@ -115,14 +114,14 @@ The [wesl-packager] has some options:
 - **--multiBundle**  Make a shader bundle for each source file (instead of a single
   bundle for all shader files). (_default no-multiBundle_)
 
-#### Writing entries into Package.json
+#### Writing Entries into Package.json
 
 - **--updatePackageJson**  write 'exports' entries into package.json (_default: no-updatePackageJson_ ]
 
 - **--exportName**  `package.json` export name for this consolidated bundle.
 This flag is ignored for multiBundle mode. (_default: "."_).
 
-## Publishing a package to [crates.io]
+## Publishing a Package to [crates.io]
 
 See rust example [here](https://github.com/wgsl-tooling-wg/wesl-rs/tree/main/examples/random_wgsl)
 

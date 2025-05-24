@@ -95,7 +95,25 @@ See the
 
 ## No Bundler Static Linking
 
-See the [wesl-link] command line tool.
+Use the [wesl-link] command line tool to link WGSL/WESL shaders together.
+The linked WGSL is written to stdout.
+
+- **--src**  WGSL/WESL shader files to bundle into the package, using glob syntax.
+(_default: `./shaders/*.w[eg]sl`_)
+
+- **--rootModule**  start linking from this module.
+The linked result includes all WGSL/WESL elements
+indirectly referenced from the root module.
+(_default: `main`_)
+
+- **--conditions**  enable thse space separated conditional compilation flags.
+(_default: `<none>`_)
+
+- **--baseDir**  root directory containing WGSL/WESL files.
+  The source files are mapped to imports starting at the base directory.
+  (_default: `./shaders`_)
+
+- **--projectDir** directory containing package.json (_default: current directory_).
 
 ## Using WESL Without a Package Manager
 
