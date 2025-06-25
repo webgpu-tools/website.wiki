@@ -12,7 +12,7 @@ include/exclude chunks of code. Similar to `#ifdef` (C/C++) or `#[cfg]` (Rust).
 
 In WESL, shader code is divided into modules.
 Modules have addressable names called module paths.
-Module paths form a tree heirarchy.
+Module paths form a tree hierarchy.
 
 ### The Module Hierarchy Starts From the File Hierarchy
 
@@ -26,9 +26,9 @@ The module's path comes from the filesystem path, with `::` as a separator.
 Applications storing shader code in strings can label
 module strings with a module path.
 
-### Packages are Also in the Module Heirarchy
+### Packages are Also in the Module Hierarchy
 
-npm packages and cargo crates containing shaders also map into the module path heirarchy.
+npm packages and cargo crates containing shaders also map into the module path hierarchy.
 The module path for a package starts with the package name, followed by `::`.
 
 The application's own shader modules are addressable with the reserved prefix
@@ -149,7 +149,7 @@ See the [Conditional Translation spec](https://wesl-lang.dev/spec/ConditionalTra
 
 The linkers allow host code (Rust or TypeScript/JavaScript)
 to define shader constants.
-The constant values will typically be available in the module heirarchy with
+The constant values will typically be available in the module hierarchy with
 the `constants::` prefix.
 
 See:
@@ -161,7 +161,7 @@ See:
 
 The linkers allow host code (Rust or TypeScript/JavaScript)
 to provide a function that generates WESL shader code.
-The generated code will be available in the module heirarchy with
+The generated code will be available in the module hierarchy with
 a custom prefix provided by the caller.
 e.g. `MyGenerated::`.
 
