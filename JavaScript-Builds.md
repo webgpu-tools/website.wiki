@@ -87,6 +87,19 @@ with name=value pairs in the import statement:
 import wgsl from "./shaders/app.wesl MOBILE=true FUN ?static";
 ```
 
+### Adjusting existing vite configurations
+
+If you started developing a project before switching to WESL, chances are that you imported your WGSL files as static assets, using the `assetsInclude` option:
+```
+/// vite.config.ts
+assetsInclude: ['**/*.wgsl'],
+
+/// Importing a file
+import shader_url from './example.wgsl'
+```
+
+However, if this option is configured, bundler plugins (?static as well as ?link) will not work. The option must be removed first. Importing a file also works differently, as described above. E.g. for the `?static` option, the shader source will be returned instead of a static URL.
+
 ## No Bundler Dynamic Linking
 
 See the
