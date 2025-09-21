@@ -35,7 +35,7 @@ These are the quick setup instructions. Read the [crate documentation](https://d
 * Paste this code where you want to access your shader string in Rust code:
   ```rs
   let shader_string = Wesl::new("src/shaders")
-      .compile("main.wesl")
+      .compile(&"package::main".parse().unwrap())
       .inspect_err(|e| eprintln!("WESL error: {e}")) // pretty errors with `display()`
       .unwrap()
       .to_string();
