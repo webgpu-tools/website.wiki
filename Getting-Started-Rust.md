@@ -5,13 +5,13 @@
 
 These are the quick setup instructions. Read the [crate documentation](https://docs.rs/wesl/) and visit the [code samples](https://github.com/wgsl-tooling-wg/wesl-rs/tree/main/examples) for a more in-depth explanation.
 
-# Using the standalone CLI
+## Using the standalone CLI
 
 * Install the CLI: `cargo install wesl-cli`
 * Compile a shader: `wesl compile <path/to/shader.wesl>`
 * Type `wesl --help` or visit the [crate documentation][3] for more configuration options.
 
-# Using `wesl-rs` at compile-time
+## Using `wesl-rs` at compile-time
 
 * Add the crate to your build-dependencies: `cargo add --build wesl`
 * Create the file `build.rs` next to your `Cargo.toml`.
@@ -28,7 +28,7 @@ These are the quick setup instructions. Read the [crate documentation](https://d
   const shader_string = include_wesl!("my_shader");
   ```
 
-# Using `wesl-rs` at run-time
+## Using `wesl-rs` at run-time
 
 * Add the crate to your dependencies: `cargo add wesl`
 * Place your shader in `src/shaders/main.wesl`.
@@ -41,13 +41,13 @@ These are the quick setup instructions. Read the [crate documentation](https://d
       .to_string();
   ```
 
-# Next Steps
+## Next Steps
 
 Visit the [Writing Shaders](Writing-Shaders) page to learn how to write your first WESL shaders.
 
 Visit the [Reference](Reference) page for the complete documentation of WESL Extensions.
 
-# 
+
 [1]: https://doc.rust-lang.org/cargo/reference/build-scripts.html
 [2]: https://github.com/wgsl-tooling-wg/wesl-rs
 [3]: https://docs.rs/crate/wesl-cli/latest
