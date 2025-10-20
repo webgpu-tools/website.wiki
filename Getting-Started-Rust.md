@@ -18,7 +18,7 @@ These are the quick setup instructions. Read the [crate documentation](https://d
 * Paste this content:
   ```rs
   fn main() {
-      wesl::Wesl::new("src/shaders").build_artifact("main.wesl", "my_shader");
+      wesl::Wesl::new("src/shaders").build_artifact(&"package::main".parse().unwrap(), "my_shader");
   }
   ```
 * Place your shader in `src/shaders/main.wesl`.
