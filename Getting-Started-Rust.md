@@ -8,12 +8,13 @@ These are the quick setup instructions. Read the [crate documentation](https://d
 ## Using the standalone CLI
 
 * Install the CLI: `cargo install wesl-cli`
-* Compile a shader: `wesl compile <path/to/shader.wesl>`
+* Compile a shader: `wesl compile <path/to/shader.wesl> >> <path/to/generated-shader.wgsl`
 * Type `wesl --help` or visit the [crate documentation][3] for more configuration options.
 
 ## Using `wesl-rs` at compile-time
 
 * Add the crate to your build-dependencies: `cargo add --build wesl`
+* Add the crate to your dependencies: `cargo add wesl`
 * Create the file `build.rs` next to your `Cargo.toml`.
 * Paste this content:
   ```rs
@@ -25,7 +26,7 @@ These are the quick setup instructions. Read the [crate documentation](https://d
 * Paste this code where you want to access your shader string in Rust code:
   ```rs
   use wesl::include_wesl;
-  const shader_string = include_wesl!("my_shader");
+  let shader_string = include_wesl!("my_shader");
   ```
 
 ## Using `wesl-rs` at run-time
