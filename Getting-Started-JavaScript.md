@@ -55,32 +55,41 @@ Here's an example:
 
 ```toml
 /// wesl.toml
-weslFiles = [ "./shaders/**/*.w[eg]sl" ]
-weslRoot = "./shaders" 
+edition = "unstable_2025"
+include = [ "./shaders/**/*.w[eg]sl" ]
+root = "./shaders"
 dependencies = ["random_wgsl"]
 ```
 
-`wesl.toml` settings below. All settings are optional.
-A `wesl.toml` is not required if the default setting are sufficient.
+`wesl.toml` settings below. All settings are optional except `edition`.
+A `wesl.toml` is not required if the default settings are sufficient.
 
-- **weslFiles** - an array of globs locating shader files.
+- **edition** - mark WESL edition for compatibility. 
 
-  _default_ `weslFiles = [ "./shaders/**/*.w[eg]sl" ]`
+  `edition = "unstable_2025"`
 
-- **weslRoot** - ignored prefix for shader module paths.
+- **include** - an array of globs locating shader files.
+
+  _default_ `include = [ "./shaders/**/*.w[eg]sl" ]`
+
+- **root** - ignored prefix for shader module paths.
 
   `import` statements inside wesl files use module paths (with `::` separators).
   The module paths are mapped directly from shader file paths
-  skipping past the `weslRoot`.
+  skipping past the `root`.
 
-  _default_ `weslRoot = [ "./shaders" ]`
+  _default_ `root = "./shaders"`
 
-- **dependencies** - list of npm package names for shader dependencies
+- **dependencies** - list of npm package names for shader dependencies, or `"auto"` for auto-detection.
 
   All dependencies should also be listed in `package.json`.
   Only direct dependencies should be listed.
 
-  _default_ - `dependencies = []`
+  _default_ - `dependencies = "auto"`
+
+- **exclude** - glob patterns to exclude directories (optional).
+
+- **package-manager** - specify `"npm"` or `"cargo"` (optional, auto-detected).
 
 `wesl.toml` is used by development tools like the [wesl-plugin]
 and the forthcoming WESL language server.
