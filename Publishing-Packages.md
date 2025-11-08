@@ -4,12 +4,11 @@
   Embedded `-` characters aren't allowed in WGSL and WESL identifiers
   (it would create ambiguity with minus).
 
-- Name shader packages with a `_wgsl` suffix to make shader packages easy to find
-  when searching.
-
 - Add `keywords` `["WGSL", "WESL", "WebGPU"]`
   in `cargo.toml` and `package.json`
-   to make packages easy to find when searching.
+   to make packages easy to find.
+
+- Consider naming shader packages with a `_wgsl` suffix to make shader packages easy to find.
 
 ## Publishing a package to [npm.js]
 
@@ -66,6 +65,25 @@ Shaders are bundled simply as strings with relative file paths in the `modules` 
 `dependencies` reference import statements in the js output bundle
 so that shader packages can depend on other packages.
 Shader dependency versioning is handled by the package manager.
+
+#### Package Name Sanitization
+
+Because `-`, `/`, or `@` characters are not valid as WGSL/WESL identifiers,
+WESL build tools automatically sanitize npm package names so
+that they can be used in WESL `import` statements and inline module references.
+
+The invalid characters are removed or replaced with underscore:
+- `@` ==> (removed)
+- `/` ==> `__` 
+- `-` ==> `_` 
+
+##### Examples
+- npm `@foobar/shader-utils` ==> WESL `import foobar__shader_utils::`
+- npm `random-wgsl` → WESL `import random_wgsl::`
+
+While the translation is predictable, 
+prefer npm package names without `-`, `/`, or `@` characters
+to keep things simple for users.
 
 #### Importing and lib.wesl
 
