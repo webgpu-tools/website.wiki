@@ -101,9 +101,9 @@ The invalid characters are removed or replaced with underscore:
 - `-` ==> `_` 
 
 | npm package name | WESL module path | WESL example |
-|------------------|----------------------|--|
-| `random-wgsl` | `random_wgsl` |`import random_wgsl::pcgRand;`|
-| `@foobar/shader-utils` | `foobar__shader_utils` | `import foobar__shader_utils::zip::zap;`|
+|:-----------------|:-----------------|:-------------|
+| `random-wgsl` | `random_wgsl` | `import random_wgsl::pcgRand;` |
+| `@foobar/shader-utils` | `foobar__shader_utils` | `import foobar__shader_utils::zip;` |
 
 Prefer npm package names without `-`, `/`, or `@` characters
 to keep things simple for users.
