@@ -66,25 +66,6 @@ Shaders are bundled simply as strings with relative file paths in the `modules` 
 so that shader packages can depend on other packages.
 Shader dependency versioning is handled by the package manager.
 
-#### Package Name Sanitization
-
-Because `-`, `/`, or `@` characters are not valid as WGSL/WESL identifiers,
-WESL build tools automatically sanitize npm package names so
-that they can be used in WESL `import` statements and inline module references.
-
-The invalid characters are removed or replaced with underscore:
-- `@` ==> (removed)
-- `/` ==> `__` 
-- `-` ==> `_` 
-
-##### Examples
-- npm `@foobar/shader-utils` ==> WESL `import foobar__shader_utils::`
-- npm `random-wgsl` → WESL `import random_wgsl::`
-
-While the translation is predictable, 
-prefer npm package names without `-`, `/`, or `@` characters
-to keep things simple for users.
-
 #### Importing and lib.wesl
 
 npm package users can easily use the shader package in their own shaders.
@@ -108,6 +89,24 @@ fn main() {
    foo_wgsl::bar();`
 }
 ```
+
+#### Package Name Sanitization
+
+Because `-`, `/`, or `@` characters are not valid as WGSL/WESL identifiers,
+WESL build tools automatically sanitize npm package names so
+that they can be used in WESL `import` statements and inline module references.
+The invalid characters are removed or replaced with underscore:
+- `@` ==> (removed)
+- `/` ==> `__` 
+- `-` ==> `_` 
+
+| npm package name | WESL module path | WESL example |
+|------------------|----------------------|--|
+| `random-wgsl` | `random_wgsl` |`import random_wgsl::pcgRand;`|
+| `@foobar/shader-utils` | `foobar__shader_utils` | `import foobar__shader_utils::zip::zap;`|
+
+Prefer npm package names without `-`, `/`, or `@` characters
+to keep things simple for users.
 
 ### wesl-packager Options
 
