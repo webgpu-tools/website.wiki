@@ -1,4 +1,15 @@
 
+### wgsl-test: Unit and image snapshot testing for WebGPU shaders
+
+<iframe
+  src="/presentations/wgsl-test-2026-01-13/"
+  frameborder="0" width="705" height="435"
+  allowfullscreen="true">
+</iframe>
+
+---
+<br/>
+
 ### [Video](https://youtu.be/Na1XTKK_Mig?si=Z54gbhTCcyxHXbCT&t=2) introducing WESL's M1 release:
 
 <iframe
