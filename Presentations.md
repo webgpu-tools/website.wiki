@@ -1,4 +1,15 @@
 
+### WESL - A Pioneer Language for WebGPU
+
+<iframe
+  src="/presentations/symposium-2026-02-13/"
+  frameborder="0" width="705" height="435"
+  allowfullscreen="true">
+</iframe>
+
+---
+<br/>
+
 ### wgsl-test: Unit and image snapshot testing for WebGPU shaders
 
 <iframe
