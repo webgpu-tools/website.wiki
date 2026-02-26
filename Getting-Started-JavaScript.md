@@ -55,7 +55,7 @@ Here's an example:
 
 ```toml
 /// wesl.toml
-edition = "unstable_2025"
+edition = "2026_pre"
 include = [ "./shaders/**/*.w[eg]sl" ]
 root = "./shaders"
 dependencies = ["random_wgsl"]
@@ -66,7 +66,7 @@ A `wesl.toml` is not required if the default settings are sufficient.
 
 - **edition** - mark WESL edition for compatibility. 
 
-  `edition = "unstable_2025"`
+  `edition = "2026_pre"`
 
 - **include** - an array of globs locating shader files.
 
