@@ -14,10 +14,9 @@ npm install --save-dev wesl-plugin    # for bundler integration
 ```ts
 /// vite.config.ts
 import viteWesl from "wesl-plugin/vite";
-import { linkBuildExtension } from "wesl-plugin";
 
 export default {
-  plugins: [viteWesl({ extensions: [linkBuildExtension] })],
+  plugins: [viteWesl()],
 };
 ```
 

@@ -26,44 +26,24 @@ npm add --save-dev wesl-plugin
 
 #### Configure your bundler
 
-The WESL plugin takes two options:
+The WESL plugin supports both `?link` (runtime linking) and `?static` (build-time linking) import suffixes out of the box.
 
-- `weslToml` - configure an alternate `wesl.toml` configuration file.
+- **`?link`** — assembles shader files and libraries for runtime linking. Returns a [LinkParams] object ready to pass to `link()`.
 
-- `extensions` - configure which plugin features will be available.
-
-  - **linkBuildExtension** - for linking at runtime.
-
-    import with the `?link` suffix in JavaScript/TypeScript programs
-    to conveniently assemble shader files and libraries for linking at runtime.
-    Reads the `wesl.toml` file to find local shader files and libraries.
-
-    Returns a [LinkParams] object ready to use for runtime linking.
-
-  - **staticBuildExtension** - for linking at build time.
-
-    import with the `?static` suffix in JavaScript/TypeScript programs to
-    link shader files at build time.
-    Reads the `wesl.toml` file to find local shader files and libraries,
-
-    Returns a wgsl string ready to use for `createShaderModule`.
+- **`?static`** — links shader files at build time. Returns a WGSL string ready for `createShaderModule`.
 
 Configuration varies by bundler of course. Here's a vite example:
 
 ```ts
   /// vite.config.ts
   import viteWesl from "wesl-plugin/vite";
-  import { linkBuildExtension } from "wesl-plugin";
 
   export default {
-    plugins: [
-      viteWesl({ 
-        weslToml: "./variations/mobileApp.wesl.toml",
-        extensions: [linkBuildExtension] 
-      })
-    ],
+    plugins: [viteWesl()],
   };
 ```
+
+The plugin optionally accepts `{ weslToml: "./path/to/wesl.toml" }` to specify an alternate configuration file.
 
 ### Controlling Dynamic Linking
 
@@ -73,8 +53,7 @@ See [Runtime Linking Options](Getting-Started-JavaScript#runtime-linking-options
 ### Controlling Static Bundler Builds
 
 To link statically at build time when using a JavaScript bundler,
-[configure](#configure-your-bundler) the staticBuildExtension
-and then import with the `?static` suffix in JavaScript or TypeScript:
+import with the `?static` suffix in JavaScript or TypeScript:
 
 ```ts
 import wgsl from "./shaders/app.wesl?static";
