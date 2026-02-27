@@ -16,7 +16,7 @@ Module paths form a tree hierarchy.
 
 ### The Module Hierarchy Starts From the File Hierarchy
 
-File and directory names names in applications map automatically into the
+File and directory names in applications map automatically into the
 module path hierarchy.
 Typically, each module comes from a `.wesl` or `.wgsl` file.
 The module's path comes from the filesystem path, with `::` as a separator.
@@ -50,7 +50,7 @@ import package::animals::{        // ok to nest imports with `{ }`
   so that subsequent statements may reference elements from other modules
   conveniently.
 * Import statements have no side effects on their own.
-* Import statements may placed in any WESL file, and must be at the top of the file.
+* Import statements may be placed in any WESL file, and must be at the top of the file.
 * All top-level declarations in a file may be imported:
   functions, structs, variables, consts and aliases.
   Modules may also be imported, as with `super::util` in the example above.
@@ -63,7 +63,7 @@ import package::animals::{        // ok to nest imports with `{ }`
 
 ### Qualified Names
 
-WESL also allows a module paths to elements in the shader code
+WESL also allows module paths to elements in the shader code
 wherever identifiers are usable.
 If `foo()` is grammatical, then so is `super::util::foo()`.
 
@@ -86,7 +86,7 @@ transitively referenced by the root module.
 (The application developer is responsible for
 specifying the root module when linking.)
 
-Element names in the application root module are guaranteed not be mangled during linking.
+Element names in the application root module are guaranteed not to be mangled during linking.
 Developers should place shader elements that are visible from host code
 into the root module. Host code visible shader elements are:
 entry points (`@compute`, `@fragment`, etc.), `override`, and `@binding` `var`.
@@ -104,13 +104,13 @@ A corresponding `enable` statement must be present in the root module.
 Function `const_assert` statements are included only if
 that function is transitively referenced from the root module.
 
-See the [Imports spec](https://wesl-lang.dev/spec/Imports) for futher details.
+See the [Imports spec](https://wesl-lang.dev/spec/Imports) for further details.
 
 ## `@if` attribute
 
 The `@if(condition)` attribute makes the following element
 optionally included in the final shader, depending on the `condition`.
-The `condition` is determined by of feature flags which are set when you invoke the linker ([wesl-js][1] or [wesl-rs][2]).
+The `condition` is determined by feature flags which are set when you invoke the linker ([wesl-js][1] or [wesl-rs][2]).
 
 ```rs
 @if(debug_mode && !raytracing_disabled) // attributes on top-level declarations 
@@ -143,7 +143,7 @@ statements, struct members, and function parameters.
 
 ### Further Conditional Details
 
-See the [Conditional Translation spec](https://wesl-lang.dev/spec/ConditionalTranslation) for futher details.
+See the [Conditional Translation spec](https://wesl-lang.dev/spec/ConditionalTranslation) for further details.
 
 ## Const Injection
 

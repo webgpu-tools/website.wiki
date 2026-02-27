@@ -1,6 +1,6 @@
 ## Quick Start
 
-Here's typical setup for a front end application using [wesl] and [wesl-plugin]/**vite** .
+Here's a typical setup for a front end application using [wesl] and [wesl-plugin]/**vite**.
 
 #### Install
 
@@ -53,7 +53,7 @@ in the same directory as `package.json`.
 Here's an example:
 
 ```toml
-/// wesl.toml
+# wesl.toml
 edition = "2026_pre"
 include = [ "./shaders/**/*.w[eg]sl" ]
 root = "./shaders"

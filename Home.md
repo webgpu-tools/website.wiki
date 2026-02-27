@@ -1,102 +1,62 @@
-# WESL: Community Extended WGSL
+# WESL - Enhanced WebGPU Shaders
 
-_WESL is an extended version of WebGPU's [WGSL](https://www.w3.org/TR/WGSL/#intro) shading language._
+_Lightweight extensions to the WebGPU shading language._
 
 ---
 
-WESL is fully compatible. Everything you know from WGSL just works.
+Use standard extensions to enable WebGPU community tools for shader libraries, shader testing, web page examples, and more. WESL adds:
 
-WESL adds features:
+- **imports** — split shaders into modular, reusable files
+- **conditional compilation** — configure shader variants at build time or runtime
+- **packages** — share shader libraries on npm and cargo
 
-- **imports** to split shaders into modular, reusable files
-- **conditional compiliation** to configure shader variations at compile time or run time
-- **shader libraries** on npm and cargo, for community sharing of shader code modules
+WESL integrates into existing toolchains (Vite, Webpack, build.rs) with a couple lines of config.
 
-Linkers combine WESL and WGSL modules together for WebGPU.
-<img style="margin:10px 0px -10px 40px" src="https://docs.google.com/drawings/d/e/2PACX-1vRKxcnMB-U-UVcDRO6N6UMJESTodUBRnV6cVrrS_XwJetucnOfYCU9ztk9veXoqLJ7DinBdDnR9EiK-/pub?w=400&amp;h=300">
+## Live Example
 
-WESL linkers are available now in both **Rust** and **TypeScript**.
-Use them at runtime or at build time.
+<!-- include homeDemo.html -->
 
-## WESL Example
+## Why WESL?
 
-<pre>
-<b>import</b> package::colors::chartreuse;    <b>// 1. modularize shaders in separate files</b>
-<b>import</b> random_wgsl::pcg_2u_3f;         <b>// 2. use shader libraries from npm/cargo</b>
+- **Easy to adopt** — WESL is a strict superset of WGSL.
+  WESL extensions are proposed WebGPU features that you can use today.
+  Existing `.wgsl` files work as-is.
 
-fn random_color(uv: vec2u) -> vec3f {
-  var color = pcg_2u_3f(uv);
+- **Tool supported** — WebGPU community tools integrate into standard dev tools like Vite and VS Code, with WESL support today. Community tools don't support app-specific custom string preprocessors.
+- **Libraries** — Use shader libraries like [lygia](https://www.npmjs.com/package/lygia), or publish your own. Libraries can be cross published across JavaScript/TypeScript npm and Rust cargo.
 
-  <b>@if(DEBUG)</b> color = chartreuse;       <b>// 3. set conditions at runtime or build time</b>
+## Tooling Ecosystem
 
-  return color;
-}
-</pre>
+WebGPU community tools rely on standard WESL extensions:
 
-## Who Can Use WESL?
+| Tool | Description |
+|------|-------------|
+| [wgsl-test](wgsl-test) | GPU shader testing with `@test`, CLI runner, vitest integration |
+| [wgsl-studio](wgsl-studio) | VS Code extension with test runner and shader preview |
+| [wgsl-play](wgsl-play) | Web component for live shader rendering |
+| [wgsl-edit](wgsl-edit) | Web component shader editor with syntax highlighting and linting |
+| [wgsl-analyzer](https://github.com/wgsl-analyzer/wgsl-analyzer) | Language server for IDE support _(forthcoming)_ |
 
-WESL is designed for anyone writing shaders in WebGPU.
-It's simple to use in even tiny projects, language and framework agnostic.
+WESL linkers are available in both **Rust** ([wesl crate](https://crates.io/crates/wesl))
+and **JavaScript** ([wesl package](https://www.npmjs.com/package/wesl)),
+with [bundler plugins](https://www.npmjs.com/package/wesl-plugin)
+for Vite, Webpack, Rollup, and more.
 
-WESL is also flexible enough support the needs of more complex frameworks
-as well including **Bevy**, **TypeGPU**, and **@timefold/webgpu**.
+Linking is fast and WESL linkers are small (< 20kb), easy to embed 
+in editor applications and other tools.
 
-## Tooling
+## Get Started
 
-A suite of convenience tools is on the way, including:
+- [Getting Started with Rust](Getting-Started-Rust)
+- [Getting Started with JavaScript/TypeScript](Getting-Started-JavaScript)
+- [C bindings](https://github.com/wgsl-tooling-wg/wesl-rs/tree/main/crates/wesl-c) are available in the Rust implementation
 
-- ✓ **Linkers** in Rust and JavaScript/TypeScript available as libraries or command line tools.
-- ✓ **[Bundler Plugins](https://www.npmjs.com/package/wesl-plugin)** for vite, rollup, webpack and other JavaScript/TypeScript bundlers.
-- ✓ npm/cargo **Library Packaging Tools**
-for npm ([wesl-packager](https://www.npmjs.com/package/wesl-packager))
-and crates.io ([wesl-cli](https://crates.io/crates/wesl-cli)).
-- **WESL Language Server** for editor integration
-([wgsl-analyzer](https://github.com/wgsl-analyzer/wgsl-analyzer)).
-- **Syntax Highlighter**
-for display of code on the web ([tree-sitter-wesl], [TextMate-wesl]).
-- **Documentation Generator** for web documentation from shader code
-([wesl_docs](https://github.com/jannik4/wesl_docs)).
+For other languages or unusual build setups, come talk to us.
 
-## Getting Started
+_Using a coding agent? Refer your agent to [llms.txt](/llms.txt) for a concise description of using WESL._
 
-Check out the [Getting Started](Getting-Started) page for installation instructions.
-It's very easy! Rust projects can use the [wesl crate](https://crates.io/crates/wesl).
-JavaScript/TypeScript projects can use the [wesl package](https://www.npmjs.com/package/wesl) and
-[bundler plugins](https://www.npmjs.com/package/wesl-plugin).
+## Get Involved
 
-Visit the [Code Examples](Code-Examples) for demos of WESL usage.
-
-Try compiling WESL online in the [WESL Playground](https://play.wesl-lang.dev).
-
-For a more detailed explanation of the various extensions, visit the [Specification](https://wesl-lang.dev/spec/README).
-
-See also recent [Presentations](Presentations).
-
-## What's Next for WESL?
-
-You tell us! **reflection**, **generics**, **swizzles**, something else?
-
-Future features are nominated by the community:
-
-- Describe a ['use case'](https://github.com/wgsl-tooling-wg/wesl-spec/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22use%20case%22)
-challenge in current WGSL/WESL that we might fix in WESL.
-- Find existing ['enhancement'](https://github.com/wgsl-tooling-wg/wesl-spec/issues?q=is:issue%20state:open%20label:enhancement)
-ideas that would be useful in your projects and add a comment.
-
-The current tools also support some
-experimental features that we haven't yet tried to firm up for specification, including:
-**@else** conditions, **WESL plugin extensions**, and more.
-See the documentation on individual tools
-in [Rust](https://docs.rs/wesl/latest/wesl/)
-and [JavaScript/TypeScript](https://npmjs.com/wesl/) for details.
-
-## Questions, Remarks, Complaints
-
-WESL is still in the early stages of specification and development, so expect frequent updates. We welcome any feedback!
-The best way to reach us is by opening a [GitHub Issue].
-
-Join our [Discord Server](https://discord.gg/5UhkaSu4dt) to get involved or stay up to date with WESL's development. We are always open to new contributors.
-
-[TextMate-wesl]: https://github.com/wgsl-tooling-wg/wesl-spec/issues/92
-[tree-sitter-wesl]: https://github.com/wgsl-tooling-wg/tree-sitter-wesl
-[GitHub Issue]: https://github.com/wgsl-tooling-wg/wesl-spec/issues
+We discuss on [Discord](https://discord.gg/5UhkaSu4dt) and on [GitHub](https://github.com/wgsl-tooling-wg) issues.
+Tell us about something that doesn't work smoothly for you in WGSL/WESL?
+Maybe we can fix it with tools or language extensions.

@@ -2,7 +2,7 @@ Runtime linking enables custom shaders
 adapted to the user's application environment:
 
 - Tune shaders based on runtime checks of GPU capabilities
-- Customize shaders according on web application settings
+- Customize shaders according to web application settings
 - Augment shaders with frameworks that dynamically generate shader fragments,
 - Extend the linker itself with [wesl-js extensions](wesl-js-extensions)
 
@@ -17,13 +17,13 @@ for improved error reporting.
 Each WebGPU implementation analyzes WGSL
 to find user errors or safety violations.
 WESL is transpiled into WGSL,
-and so it's handy to see any errors WGSL in terms of the original WESL.
+and so it's handy to see any WGSL errors in terms of the original WESL.
 `requestWeslDevice()` returns a [WeslDevice],
 an extended WebGPU `GPUDevice`.
 A [WESLDevice] captures compilation errors from WebGPU and
 attaches the WESL source.
 
-A [WeslDevice] is as a `GPUDevice` and can be used everywhere a `GPUDevice` is used.
+A [WeslDevice] is a `GPUDevice` and can be used everywhere a `GPUDevice` is used.
 
 ### Conditions
 

@@ -1,15 +1,9 @@
 [wesl-rs][2] can be operated in a few different ways:
-* Using the standalone Command-Line tool to generate WGSL files.
+* Using the standalone command-line tool to generate WGSL files.
 * At build-time, using a [build Script][1].
 * At run-time.
 
 These are the quick setup instructions. Read the [crate documentation](https://docs.rs/wesl/) and visit the [code samples](https://github.com/wgsl-tooling-wg/wesl-rs/tree/main/examples) for a more in-depth explanation.
-
-## Using the standalone CLI
-
-* Install the CLI: `cargo install wesl-cli`
-* Compile a shader: `wesl compile <path/to/shader.wesl> >> <path/to/generated-shader.wgsl`
-* Type `wesl --help` or visit the [crate documentation][3] for more configuration options.
 
 ## Using `wesl-rs` at compile-time
 
@@ -41,6 +35,12 @@ These are the quick setup instructions. Read the [crate documentation](https://d
       .unwrap()
       .to_string();
   ```
+
+## Using the standalone CLI
+
+* Install the CLI: `cargo install wesl-cli`
+* Compile a shader: `wesl compile <path/to/shader.wesl> > <path/to/generated-shader.wgsl>`
+* Type `wesl --help` or visit the [crate documentation][3] for more configuration options.
 
 ## Next Steps
 

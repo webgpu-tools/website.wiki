@@ -5,7 +5,7 @@
   (it would create ambiguity with minus).
 
 - Add `keywords` `["WGSL", "WESL", "WebGPU"]`
-  in `cargo.toml` and `package.json`
+  in `Cargo.toml` and `package.json`
    to make packages easy to find.
 
 - Consider naming shader packages with a `_wgsl` suffix to make shader packages easy to find.
@@ -78,7 +78,7 @@ For a new package called `foo_wgsl`:
     import foo_wgsl::util::foo;  
 
     fn main() {
-      foo();`
+      foo();
     }
     ```
 
@@ -86,7 +86,7 @@ To keep things short, the special module name `lib.wesl` is addressable at the r
 
 ```rust
 fn main() {
-   foo_wgsl::bar();`
+   foo_wgsl::bar();
 }
 ```
 
@@ -133,7 +133,7 @@ The [wesl-packager] has some options:
 
 #### Writing Entries into Package.json
 
-- **--updatePackageJson**  write 'exports' entries into package.json (_default: no-updatePackageJson_ ]
+- **--updatePackageJson**  write 'exports' entries into package.json (_default: no-updatePackageJson_)
 
 - **--exportName**  `package.json` export name for this consolidated bundle.
 This flag is ignored for multiBundle mode. (_default: "."_).

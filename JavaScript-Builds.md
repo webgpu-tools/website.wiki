@@ -1,16 +1,8 @@
 
 JavaScript / TypeScript applications use
 a tool or library to transpile WESL for use in WebGPU.
-To support the wide variety of JavaScript buid environments,
+To support the wide variety of JavaScript build environments,
 there are many WESL integration options.
-
-- WESL plugins are available for most popular JavaScript / TypeScript bundlers.
-Bundler based projects
-can choose to link WESL **dynamically** at runtime,
-or **statically** at build time.
-
-- Projects that don't use a bundler can link dynamically using the **[wesl]**
-library directly, or link statically using the **[wesl-link]** command line tool.
 
 ## WESL with JavaScript Bundlers
 
@@ -48,7 +40,7 @@ The plugin optionally accepts `{ weslToml: "./path/to/wesl.toml" }` to specify a
 ### Controlling Dynamic Linking
 
 The `link()` API enables runtime control of WESL shader transpilation.
-See [Runtime Linking Options](Getting-Started-JavaScript#runtime-linking-options)
+See [Runtime Linking Options](Getting-Started-JavaScript#runtime-linking-options).
 
 ### Controlling Static Bundler Builds
 
@@ -59,8 +51,7 @@ import with the `?static` suffix in JavaScript or TypeScript:
 import wgsl from "./shaders/app.wesl?static";
 ```
 
-To set conditions during static linking pass them on the
-with name=value pairs in the import statement:
+To set conditions during static linking, pass them as name=value pairs in the import statement:
 
 ```ts
 import wgsl from "./shaders/app.wesl MOBILE=true FUN ?static";
@@ -83,7 +74,8 @@ However, if this option is configured, bundler plugins (?static as well as ?link
 
 See the
 [unbundled example](
-  https://github.com/wgsl-tooling-wg/wesl-js/blob/master/tools/examples/wesl-unbundled).
+  https://github.com/wgsl-tooling-wg/wesl-js/blob/master/tools/examples/wesl-unbundled)
+which uses the **[wesl]** library API directly.
 
 ## No Bundler Static Linking
 
@@ -98,7 +90,7 @@ The linked result includes all WGSL/WESL elements
 indirectly referenced from the root module.
 (_default: `main`_)
 
-- **--conditions**  enable thse space separated conditional compilation flags.
+- **--conditions**  enable these space-separated conditional compilation flags.
 (_default: `<none>`_)
 
 - **--baseDir**  root directory containing WGSL/WESL files.
@@ -109,10 +101,11 @@ indirectly referenced from the root module.
 
 ## Using WESL Without a Package Manager
 
+
 ###### CDN
 
 - **jsdelivr** <https://cdn.jsdelivr.net/npm/wesl/+esm>
-- **unpkg** <https://unpkg.com/wes>
+- **unpkg** <https://unpkg.com/wesl>
 - **esm.sh** <https://esm.sh/wesl>
 
 ###### Deno
