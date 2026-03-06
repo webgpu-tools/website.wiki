@@ -5,8 +5,8 @@ Here's a typical setup for a front end application using [wesl] and [wesl-plugin
 #### Install
 
 ```sh
-npm install wesl                      # for runtime linking
 npm install --save-dev wesl-plugin    # for bundler integration
+npm install wesl                      # for runtime linking (unneeded for ?static)
 ```
 
 #### Configure Vite
@@ -20,7 +20,21 @@ export default {
 };
 ```
 
-#### Link at Runtime
+#### Link at Build Time
+
+A simple approach is to link WESL into WGSL at build time:
+
+```ts
+/// <reference types="wesl-plugin/suffixes" />
+import wgsl from "../shaders/app.wesl?static";
+
+const shaderModule = device.createShaderModule({ code: wgsl });
+```
+
+#### Or Link at Runtime
+
+Runtime linking enables shaders that are dynamic at runtime:
+conditional compilation, virtual modules, const injection, [wgsl-edit](wgsl-edit):
 
 ```ts
 /// <reference types="wesl-plugin/suffixes" />
@@ -28,7 +42,7 @@ import { link, createWeslDevice } from "wesl";
 import appWesl from "../shaders/app.wesl?link";
 
 async function example() {
-  const device = createWeslDevice(await navigator.gpu.requestAdapter()); 
+  const device = createWeslDevice(await navigator.gpu.requestAdapter());
   const linked = await link(appWesl);
   const shaderModule = linked.createShaderModule(device, {});
 }
