@@ -51,10 +51,10 @@ import with the `?static` suffix in JavaScript or TypeScript:
 import wgsl from "./shaders/app.wesl?static";
 ```
 
-To set conditions during static linking, pass them as name=value pairs in the import statement:
+To set conditions during static linking, pass them as query parameters:
 
 ```ts
-import wgsl from "./shaders/app.wesl MOBILE=true FUN ?static";
+import wgsl from "./shaders/app.wesl?MOBILE=true&FUN&static";
 ```
 
 ### Adjusting existing vite configurations
