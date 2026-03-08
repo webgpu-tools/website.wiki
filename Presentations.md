@@ -1,4 +1,15 @@
 
+<h3>WESL at GDC 2026 (Khronos) <span class="presentation-links"><a href="/gdc-2026/">Slides</a></span></h3>
+
+<iframe
+  src="/gdc-2026/"
+  frameborder="0" width="705" height="435"
+  allowfullscreen="true">
+</iframe>
+
+---
+<br/>
+
 <h3>WESL - A Pioneer Language for WebGPU <span class="presentation-links"><a href="/presentations/symposium-2026-02-13/">Slides</a> <a href="https://youtu.be/TEBh5vMFjJA">Video</a></span></h3>
 
 <iframe
