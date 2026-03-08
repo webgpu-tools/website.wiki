@@ -76,7 +76,7 @@ See the [visual regression testing reference](https://github.com/wgsl-tooling-wg
 
 If you want to validate results in TypeScript, 
 use `testCompute()` for compute shader tests.
-A `test::results` buffer is automatically provided:
+A `env::results` buffer is automatically provided:
 
 ```typescript
 import { testCompute, getGPUDevice } from "wgsl-test";
@@ -88,8 +88,8 @@ const src = ` // test function can be an inline WESL string or a .wesl file
 
   @compute @workgroup_size(1)
   fn main() {
-    test::results[0] = lowbias32(0u);
-    test::results[1] = lowbias32(42u);
+    env::results[0] = lowbias32(0u);
+    env::results[1] = lowbias32(42u);
   }
 `;
 

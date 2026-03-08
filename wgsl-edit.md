@@ -7,8 +7,7 @@ Features syntax highlighting, linting, multi-file tabs, and light/dark themes ou
 <wgsl-edit id="edit-demo-editor" theme="auto" lint-from="edit-demo-player">
   <script type="text/wesl" data-name="main.wesl">
 import package::utils;
-
-@group(0) @binding(0) var<uniform> u: test::Uniforms;
+import env::u;
 
 @fragment
 fn main(@builtin(position) pos: vec4f) -> @location(0) vec4f {
