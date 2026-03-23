@@ -171,4 +171,4 @@ wgsl-play::part(canvas) {
 ## Links
 
 - [npm](https://www.npmjs.com/package/wgsl-play)
-- [GitHub](https://github.com/wgsl-tooling-wg/wesl-js/tree/main/tools/packages/wgsl-play)
+- [GitHub](https://github.com/wgsl-tooling-wg/wesl-js/tree/main/packages/wgsl-play)

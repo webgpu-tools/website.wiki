@@ -28,7 +28,7 @@ fn smootherstepQuarter() {
 }
 ```
 
-See the [assertion functions reference](https://github.com/wgsl-tooling-wg/wesl-js/blob/main/tools/packages/wgsl-test/API.md#assertion-functions) for `expect`, `expectNear`, `expectNearV2f`, and more.
+See the [assertion functions reference](https://github.com/wgsl-tooling-wg/wesl-js/blob/main/packages/wgsl-test/API.md#assertion-functions) for `expect`, `expectNear`, `expectNearV2f`, and more.
 
 ## CLI
 
@@ -70,7 +70,7 @@ test("blur shader matches snapshot", async () => {
 
 Update snapshots with `vitest -u`.
 
-See the [visual regression testing reference](https://github.com/wgsl-tooling-wg/wesl-js/blob/main/tools/packages/wgsl-test/API.md#visual-regression-testing) for details.
+See the [visual regression testing reference](https://github.com/wgsl-tooling-wg/wesl-js/blob/main/packages/wgsl-test/API.md#visual-regression-testing) for details.
 
 ## Testing Compute Shaders
 
@@ -100,7 +100,7 @@ const result = await testCompute({ device, src, size: 2 });
 
 ## Links
 
-- [API Reference](https://github.com/wgsl-tooling-wg/wesl-js/blob/main/tools/packages/wgsl-test/API.md)
-- [Examples](https://github.com/wgsl-tooling-wg/wesl-js/tree/main/tools/examples)
+- [API Reference](https://github.com/wgsl-tooling-wg/wesl-js/blob/main/packages/wgsl-test/API.md)
+- [Examples](https://github.com/wgsl-tooling-wg/wesl-js/tree/main/examples)
 - [npm](https://www.npmjs.com/package/wgsl-test)
-- [GitHub](https://github.com/wgsl-tooling-wg/wesl-js/tree/main/tools/packages/wgsl-test)
+- [GitHub](https://github.com/wgsl-tooling-wg/wesl-js/tree/main/packages/wgsl-test)
