@@ -49,11 +49,94 @@ import env::u;
 }
 ```
 
-| Uniform | Type | Description |
-|---------|------|-------------|
-| `resolution` | `vec2f` | Canvas dimensions in pixels |
+When no `@uniforms` struct is declared, a default is provided with `resolution` and `time`.
+
+### Custom Uniforms
+
+Declare a struct with `@uniforms` to add your own fields with UI controls:
+
+```wgsl
+import env::u;
+
+@uniforms struct Params {
+  @auto resolution: vec2f,
+  @auto time: f32,
+  @range(1.0, 20.0, 5.0, 6.0) frequency: f32,
+  @color(0.2, 0.5, 1.0) tint: vec3f,
+  @toggle(0) invert: u32,
+}
+
+@fragment fn main(@builtin(position) pos: vec4f) -> @location(0) vec4f {
+  let wave = sin(pos.x * u.frequency + u.time);
+  var color = wave * u.tint;
+  if u.invert == 1u { color = 1.0 - color; }
+  return vec4f(color, 1.0);
+}
+```
+
+### `@auto` -- Runtime Fields
+
+The player fills these automatically each frame. The field name determines
+which value is bound (or use `@auto(name)` when the field name differs):
+
+| Name | Type | Description |
+|------|------|-------------|
+| `resolution` | `vec2f` | Canvas size in pixels |
 | `time` | `f32` | Elapsed time in seconds |
-| `mouse` | `vec2f` | Mouse position (normalized 0-1) |
+| `delta_time` | `f32` | Delta time since last frame |
+| `frame` | `u32` | Frame count |
+| `mouse_pos` | `vec2f` | Pointer position in pixels |
+| `mouse_delta` | `vec2f` | Pointer movement since last frame |
+| `mouse_button` | `i32` | Active button: 0=none, 1=left, 2=middle, 3=right |
+
+### UI Annotations
+
+These generate interactive controls in the player.
+
+#### `@range(min, max [, step [, initial]])`
+
+Slider for `f32` or `i32`. Step defaults to `0.01` for `f32`, `1` for `i32`.
+Initial defaults to `min`.
+
+```wgsl
+@range(1.0, 20.0)              frequency: f32,
+@range(1.0, 20.0, 5.0)         frequency: f32,  // step=5
+@range(1.0, 20.0, 0.5, 5.0)    frequency: f32,  // step=0.5, initial=5
+```
+
+#### `@color(r, g, b)`
+
+Color picker for `vec3f`:
+
+```wgsl
+@color(0.2, 0.5, 1.0) tint: vec3f,
+```
+
+#### `@toggle([initial])`
+
+Boolean toggle for `u32` (0 or 1). WGSL forbids `bool` in uniform buffers.
+
+```wgsl
+@toggle     invert: u32,    // default=0
+@toggle(1)  invert: u32,    // default=1
+```
+
+### Plain Fields
+
+Fields without annotations are zero-initialized and settable from JavaScript
+via `setUniform()`. This works before or after compilation.
+
+```wgsl
+@uniforms struct Params {
+  @auto resolution: vec2f,
+  brightness: f32,           // no annotation — set from JS
+}
+```
+
+```javascript
+const player = document.querySelector("wgsl-play");
+player.setUniform("brightness", 0.8);
+```
 
 ### Inline Source
 
@@ -127,6 +210,8 @@ player.project = {
 | `shader-root` | string | `/shaders` | Root path for internal imports |
 | `from` | element ID | - | Source provider element to connect to (e.g., wgsl-edit) |
 | `autoplay` | boolean | `true` | Start animating on load |
+| `no-controls` | boolean | - | Hide playback controls |
+| `no-settings` | boolean | - | Hide the uniform controls panel |
 | `fetch-libs` | boolean | `true` | Auto-fetch missing npm libraries |
 | `fetch-sources` | boolean | `true` | Auto-fetch local .wesl source files via HTTP |
 
@@ -136,6 +221,8 @@ player.project = {
 |----------|------|-------------|
 | `shader` | `string` | Get/set shader source (single-file convenience) |
 | `project` | `WeslProject` | Get/set full project config (weslSrc, libs, conditions, constants) |
+| `conditions` | `Record<string, boolean>` | Get/set conditions for conditional compilation |
+| `uniforms` | `Record<string, number \| number[]>` | Current uniform values (readonly) |
 | `isPlaying` | `boolean` | Playback state (readonly) |
 | `time` | `number` | Animation time in seconds (readonly) |
 | `hasError` | `boolean` | Compilation error state (readonly) |
@@ -148,6 +235,7 @@ player.project = {
 | `play()` | Start/resume animation |
 | `pause()` | Pause animation |
 | `rewind()` | Reset to t=0 |
+| `setUniform(name, value)` | Set a uniform value programmatically |
 | `showError(message)` | Display error (empty string clears) |
 
 ### Events
@@ -155,8 +243,10 @@ player.project = {
 | Event | Detail | Description |
 |-------|--------|-------------|
 | `compile-error` | `{ message: string }` | Shader compilation failed |
+| `compile-success` | - | Shader compiled successfully |
 | `init-error` | `{ message: string }` | WebGPU initialization failed |
 | `playback-change` | `{ isPlaying: boolean }` | Play/pause state changed |
+| `uniforms-layout` | `AnnotatedLayout` | Fired after each compile with layout metadata |
 
 ## Styling
 
