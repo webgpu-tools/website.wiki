@@ -21,7 +21,7 @@ fn gradient(uv: vec2f, time: f32) -> vec3f {
 }
   </script>
 </wgsl-edit>
-<wgsl-play id="edit-demo-player" source="edit-demo-editor"></wgsl-play>
+<wgsl-play id="edit-demo-player" from="edit-demo-editor"></wgsl-play>
 </div>
 
 ## Installation
@@ -65,7 +65,7 @@ Link an editor to a player for live shader preview:
 <wgsl-edit id="editor" lint-from="player" theme="auto">
   <script type="text/wesl">/* shader code */</script>
 </wgsl-edit>
-<wgsl-play id="player" source="editor"></wgsl-play>
+<wgsl-play id="player" from="editor"></wgsl-play>
 ```
 
 The play component reads sources from the editor and live-previews the shader.
@@ -76,10 +76,6 @@ The play component reads sources from the editor and live-previews the shader.
 const editor = document.querySelector("wgsl-edit");
 
 editor.source = shaderCode;           // set active file content
-editor.sources = {                    // set all files
-  "package::main": mainCode,
-  "package::utils": utilsCode,
-};
 editor.addFile("helpers.wesl", code); // add a file
 editor.activeFile = "helpers.wesl";   // switch tabs
 ```
@@ -119,8 +115,7 @@ editor.project = {
 | Property | Type | Description |
 |----------|------|-------------|
 | `source` | `string` | Get/set active file content |
-| `sources` | `Record<string, string>` | Get/set all files (keyed by module path) |
-| `project` | `WeslProject` | Set full project (sources, conditions, packageName, etc.) |
+| `project` | `WeslProject` | Get/set full project config (weslSrc, conditions, constants, packageName, libs) |
 | `activeFile` | `string` | Get/set active file name |
 | `fileNames` | `string[]` | List all file names |
 
@@ -136,7 +131,7 @@ editor.project = {
 
 | Event | Detail | Description |
 |-------|--------|-------------|
-| `change` | `{ source, sources, activeFile }` | Any edit |
+| `change` | `WeslProject` | Any edit or conditions change |
 | `file-change` | `{ action, file }` | File add/remove/rename |
 
 ## CLI

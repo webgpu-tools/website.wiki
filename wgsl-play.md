@@ -13,7 +13,7 @@ import env::u;
 }
   </script>
 </wgsl-edit>
-<wgsl-play id="play-demo-player" source="play-demo-editor"></wgsl-play>
+<wgsl-play id="play-demo-player" from="play-demo-editor"></wgsl-play>
 </div>
 
 ## Installation
@@ -76,7 +76,7 @@ Include shader code inline with a `<script type="text/wesl">` tag:
 
 ```typescript
 const player = document.querySelector("wgsl-play");
-player.source = shaderCode;
+player.shader = shaderCode;
 player.pause();
 player.rewind();
 player.play();
@@ -125,14 +125,17 @@ player.project = {
 |-----------|--------|---------|-------------|
 | `src` | URL | - | URL to .wesl/.wgsl file |
 | `shader-root` | string | `/shaders` | Root path for internal imports |
+| `from` | element ID | - | Source provider element to connect to (e.g., wgsl-edit) |
 | `autoplay` | boolean | `true` | Start animating on load |
+| `fetch-libs` | boolean | `true` | Auto-fetch missing npm libraries |
+| `fetch-sources` | boolean | `true` | Auto-fetch local .wesl source files via HTTP |
 
 ### Properties
 
 | Property | Type | Description |
 |----------|------|-------------|
-| `source` | `string` | Get/set shader source |
-| `project` | `WeslProject` | Set full project config (weslSrc, libs, conditions, constants) |
+| `shader` | `string` | Get/set shader source (single-file convenience) |
+| `project` | `WeslProject` | Get/set full project config (weslSrc, libs, conditions, constants) |
 | `isPlaying` | `boolean` | Playback state (readonly) |
 | `time` | `number` | Animation time in seconds (readonly) |
 | `hasError` | `boolean` | Compilation error state (readonly) |
