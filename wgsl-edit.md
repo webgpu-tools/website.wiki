@@ -1,13 +1,12 @@
 # wgsl-edit
 
-Web component for editing WESL/WGSL with CodeMirror 6.
-Features syntax highlighting, linting, multi-file tabs, and light/dark themes out of the box.
+Web component for editing WESL/WGSL with CodeMirror 6. Features syntax
+highlighting, linting, multi-file tabs, and light/dark themes out of the box.
 
 <div class="demo-container">
 <wgsl-edit id="edit-demo-editor" theme="auto" lint-from="edit-demo-player">
   <script type="text/wesl" data-name="main.wesl">
-import package::utils;
-import env::u;
+import package::utils; import env::u;
 
 @fragment
 fn main(@builtin(position) pos: vec4f) -> @location(0) vec4f {
@@ -40,8 +39,8 @@ npm install wgsl-edit
 
 ### Inline Source
 
-Include shader code directly via `<script>` tags.
-Multiple tags create a multi-file editor with tabs:
+Include shader code directly via `<script>` tags. Multiple tags create a
+multi-file editor with tabs:
 
 ```html
 <wgsl-edit>
@@ -80,10 +79,42 @@ editor.addFile("helpers.wesl", code); // add a file
 editor.activeFile = "helpers.wesl";   // switch tabs
 ```
 
+## Autosave (dev mode)
+Edits can be persisted back to the source file on disk during Vite development.
+Add the `wgslEditAutosave()` plugin alongside `wesl-plugin` and set `autosave`
+on the editor:
+
+```typescript
+// vite.config.ts
+import wgslEditAutosave from "wgsl-edit/autosave";
+import { linkBuildExtension } from "wesl-plugin";
+import viteWesl from "wesl-plugin/vite";
+
+export default {
+  plugins: [
+    viteWesl({ extensions: [linkBuildExtension] }),
+    wgslEditAutosave(),
+  ],
+};
+```
+
+```typescript
+// app.ts
+import shaderConfig from "./shader.wesl?link";
+
+const editor = document.querySelector("wgsl-edit");
+editor.project = shaderConfig;
+editor.autosave = true;
+```
+
+`shader-root` is picked up automatically from the `?link` import, so edits land
+in the right file on disk. Production builds never include the middleware, so
+the same code is safe to ship.
+
 ## Using with wesl-plugin
 
-For more control, use [wesl-plugin](https://www.npmjs.com/package/wesl-plugin) to
-assemble shaders and libraries at build time.
+For more control, use [wesl-plugin](https://www.npmjs.com/package/wesl-plugin)
+to assemble shaders and libraries at build time.
 
 ```typescript
 import shaderConfig from "./shader.wesl?link";
@@ -109,6 +140,7 @@ editor.project = {
 | `lint-from` | element ID | - | Element ID of a wgsl-play to receive compile errors from |
 | `line-numbers` | `true` `false` | `false` | Show line numbers |
 | `shader-root` | string | - | Root path for shader imports |
+| `autosave` | `true` `false` | auto-detect | Save edits to disk via dev server (requires `shader-root`) |
 
 ### Properties
 
