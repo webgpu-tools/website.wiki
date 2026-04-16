@@ -2,7 +2,8 @@
 
 Test WGSL and WESL shaders with the CLI or vitest.
 
-- **Native WESL** (`@test`) — Unit test shader functions, assertions run on the GPU
+- **Native WESL** (`@test`) — Unit test shader functions, assertions run on the
+  GPU
 - **CLI** (`wgsl-test run`) — Run tests from the command line
 - **TypeScript** — Optionally run tests from vitest or jest.
 
@@ -14,8 +15,8 @@ npm install wgsl-test
 
 ## Native WESL Testing
 
-Write tests directly in WESL with the `@test` attribute.
-Minimal boilerplate, assertions run on the GPU:
+Write tests directly in WESL with the `@test` attribute. Minimal boilerplate,
+assertions run on the GPU:
 
 ```wgsl
 /// interp_test.wesl
@@ -28,7 +29,42 @@ fn smootherstepQuarter() {
 }
 ```
 
-See the [assertion functions reference](https://github.com/wgsl-tooling-wg/wesl-js/blob/main/packages/wgsl-test/API.md#assertion-functions) for `expect`, `expectNear`, `expectNearV2f`, and more.
+See the
+[assertion functions reference](https://github.com/wgsl-tooling-wg/wesl-js/blob/main/packages/wgsl-test/API.md#assertion-functions)
+for `expect`, `expectNear`, `expectNearV2f`, and more.
+
+## Annotated Resources
+
+Declare GPU resources inline with `@buffer`, `@test_texture`, and `@sampler`.
+wgsl-test assigns bindings and builds the bind group automatically:
+
+```wgsl
+import wgsl_test::expectNear;
+
+@buffer var<storage, read_write> data: array<f32, 4>;
+
+@test fn write_and_read() {
+  data[0] = 42.0;
+  expectNear(data[0], 42.0);
+}
+```
+
+Fragment snapshots can combine textures and samplers the same way:
+
+```wgsl
+@test_texture(checkerboard, 256, 256, 16) var tex: texture_2d<f32>;
+@sampler(nearest)                         var samp: sampler;
+
+@fragment @extent(256, 256) @snapshot
+fn test_checker(@builtin(position) pos: vec4f) -> @location(0) vec4f {
+  let uv = pos.xy / 256.0;
+  return textureSampleLevel(tex, samp, uv, 0.0);
+}
+```
+
+Built-in texture sources: `checkerboard`, `gradient`, `radial_gradient`,
+`color_bars`, `edge_pattern`, `noise`, `solid`, `lemur`. Sampler filter options:
+`linear`, `nearest`.
 
 ## CLI
 
@@ -70,13 +106,14 @@ test("blur shader matches snapshot", async () => {
 
 Update snapshots with `vitest -u`.
 
-See the [visual regression testing reference](https://github.com/wgsl-tooling-wg/wesl-js/blob/main/packages/wgsl-test/API.md#visual-regression-testing) for details.
+See the
+[visual regression testing reference](https://github.com/wgsl-tooling-wg/wesl-js/blob/main/packages/wgsl-test/API.md#visual-regression-testing)
+for details.
 
 ## Testing Compute Shaders
 
-If you want to validate results in TypeScript, 
-use `testCompute()` for compute shader tests.
-A `env::results` buffer is automatically provided:
+If you want to validate results in TypeScript, use `testCompute()` for compute
+shader tests. A `env::results` buffer is automatically provided:
 
 ```typescript
 import { testCompute, getGPUDevice } from "wgsl-test";
