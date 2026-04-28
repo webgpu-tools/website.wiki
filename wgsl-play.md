@@ -34,9 +34,9 @@ The component auto-fetches dependencies and starts animating.
 
 ### Shader API
 
-`wgsl-play` renders a fullscreen triangle using a built-in vertex shader and only
-accepts **fragment shaders**. Write a single `@fragment` function.
-WESL extensions are supported (imports, conditional compilation).
+`wgsl-play` renders a fullscreen triangle using a built-in vertex shader and
+only accepts **fragment shaders**. Write a single `@fragment` function. WESL
+extensions are supported (imports, conditional compilation).
 
 Standard uniforms are available via `env::u`:
 
@@ -49,7 +49,8 @@ import env::u;
 }
 ```
 
-When no `@uniforms` struct is declared, a default is provided with `resolution` and `time`.
+When no `@uniforms` struct is declared, a default is provided with `resolution`
+and `time`.
 
 ### Custom Uniforms
 
@@ -76,8 +77,8 @@ import env::u;
 
 ### `@auto` -- Runtime Fields
 
-The player fills these automatically each frame. The field name determines
-which value is bound (or use `@auto(name)` when the field name differs):
+The player fills these automatically each frame. The field name determines which
+value is bound (or use `@auto(name)` when the field name differs):
 
 | Name | Type | Description |
 |------|------|-------------|
@@ -123,8 +124,8 @@ Boolean toggle for `u32` (0 or 1). WGSL forbids `bool` in uniform buffers.
 
 ### Plain Fields
 
-Fields without annotations are zero-initialized and settable from JavaScript
-via `setUniform()`. This works before or after compilation.
+Fields without annotations are zero-initialized and settable from JavaScript via
+`setUniform()`. This works before or after compilation.
 
 ```wgsl
 @uniforms struct Params {
@@ -137,6 +138,62 @@ via `setUniform()`. This works before or after compilation.
 const player = document.querySelector("wgsl-play");
 player.setUniform("brightness", 0.8);
 ```
+
+### Resource Annotations
+
+Bind GPU resources by annotating shader globals. The component owns `@group(0)`
+— `@binding(0)` is the uniform buffer, and annotated resources occupy
+`@binding(1)` and onward in declaration order.
+
+#### `@texture(name)` — host-provided image
+
+Resolves to a child `<img>` or `<canvas>` of the `<wgsl-play>` element. Lookup
+matches `[data-texture="name"]` first, then falls back to `#name`. The image is
+decoded and uploaded as `rgba8unorm`.
+
+```html
+<wgsl-play>
+  <script type="text/wesl">
+    import env::u;
+    @texture(nebula) var photo: texture_2d<f32>;
+    @sampler(linear) var samp: sampler;
+
+    @fragment fn fs_main(@builtin(position) pos: vec4f) -> @location(0) vec4f {
+      return textureSample(photo, samp, pos.xy / u.resolution);
+    }
+  </script>
+  <img data-texture="nebula" src="/images/nebula.jpg" hidden>
+</wgsl-play>
+```
+
+Only `texture_2d<f32>` is supported; cube, array, and storage textures are not
+supported. Image decoding pins `imageOrientation: "from-image"`,
+`premultiplyAlpha: "none"`, and `colorSpaceConversion: "none"` for deterministic
+uploads across browsers.
+
+Changing an `<img>` `src` (or swapping `data-texture` / adding new texture
+children) rebuilds the pipeline automatically.
+
+#### `@sampler(filter)`
+
+Creates a sampler with `clamp-to-edge` addressing. Filter is `linear` or
+`nearest`.
+
+```wgsl
+@sampler(nearest) var samp: sampler;
+```
+
+#### `@buffer`
+
+Zero-initialized storage buffer; size inferred from the WGSL type. `read` and
+`read_write` are both allowed at fragment visibility.
+
+```wgsl
+@buffer var<storage, read> palette: array<vec4f, 8>;
+```
+
+`@test_texture` (a wgsl-test fixture annotation) is rejected at runtime; use
+`@texture(name)` with a host element instead.
 
 ### Inline Source
 
@@ -182,13 +239,13 @@ public/
 <wgsl-play src="/shaders/effects/main.wesl" shader-root="/shaders"></wgsl-play>
 ```
 
-Local shader modules referenced via `package::` or `super::`
-will be fetched from the web server.
+Local shader modules referenced via `package::` or `super::` will be fetched
+from the web server.
 
 ## Using with wesl-plugin
 
-For more control, use [wesl-plugin](https://www.npmjs.com/package/wesl-plugin) to
-assemble shaders and libraries at build time.
+For more control, use [wesl-plugin](https://www.npmjs.com/package/wesl-plugin)
+to assemble shaders and libraries at build time.
 
 ```typescript
 import shaderConfig from "./shader.wesl?link";
@@ -242,7 +299,7 @@ player.project = {
 
 | Event | Detail | Description |
 |-------|--------|-------------|
-| `compile-error` | `{ message: string }` | Shader compilation failed |
+| `compile-error` | `{ message, source: "wesl"\|"webgpu", kind: "shader"\|"resource", resourceSource?, locations }` | Compilation or resource resolution failed. `kind: "resource"` covers missing `@texture` host elements, unsupported texture dims, and `@test_texture` rejection |
 | `compile-success` | - | Shader compiled successfully |
 | `init-error` | `{ message: string }` | WebGPU initialization failed |
 | `playback-change` | `{ isPlaying: boolean }` | Play/pause state changed |
