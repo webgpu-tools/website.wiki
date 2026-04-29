@@ -113,7 +113,8 @@ for details.
 ## Testing Compute Shaders
 
 If you want to validate results in TypeScript, use `testCompute()` for compute
-shader tests. A `env::results` buffer is automatically provided:
+shader tests. Declare each output as a `@buffer`; the contents come back keyed
+by var name. Unwritten slots show as `-999.0` (sentinel pre-fill).
 
 ```typescript
 import { testCompute, getGPUDevice } from "wgsl-test";
@@ -123,16 +124,28 @@ const device = await getGPUDevice();
 const src = ` // test function can be an inline WESL string or a .wesl file
   import package::hash::lowbias32;
 
+  @buffer var<storage, read_write> results: array<u32, 2>;
+
   @compute @workgroup_size(1)
   fn main() {
-    env::results[0] = lowbias32(0u);
-    env::results[1] = lowbias32(42u);
+    results[0] = lowbias32(0u);
+    results[1] = lowbias32(42u);
   }
 `;
 
-// results returned to TypeScript for validation
-const result = await testCompute({ device, src, size: 2 });
-// result = [0, 388445122]
+const { results } = await testCompute({ device, src });
+// results = [0, 388445122]
+```
+
+Multiple `@buffer` declarations are returned together in the same record:
+
+```typescript
+const r = await testCompute({ device, src: `
+  @buffer var<storage, read_write> sums:     array<u32, 2>;
+  @buffer var<storage, read_write> products: array<u32, 2>;
+  @compute @workgroup_size(1) fn main() { /* ... */ }
+`});
+// r.sums, r.products
 ```
 
 ## Links

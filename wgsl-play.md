@@ -1,6 +1,7 @@
 # wgsl-play
 
-Web component for rendering WESL/WGSL fragment shaders.
+Web component for rendering WESL/WGSL fragment shaders, or running compute
+shaders and rendering their `@buffer` results as tables.
 
 <div class="demo-container">
 <wgsl-edit id="play-demo-editor" theme="auto" lint="off">
@@ -34,9 +35,17 @@ The component auto-fetches dependencies and starts animating.
 
 ### Shader API
 
-`wgsl-play` renders a fullscreen triangle using a built-in vertex shader and
-only accepts **fragment shaders**. Write a single `@fragment` function. WESL
-extensions are supported (imports, conditional compilation).
+`wgsl-play` runs in one of two modes, picked automatically from the entry
+points in your shader:
+
+- **fragment mode** -- exactly one `@fragment` function (and no `@compute`).
+  Renders a fullscreen triangle using a built-in vertex shader; you write the
+  fragment shader.
+- **compute mode** -- exactly one `@compute` function (and no `@fragment`).
+  See [Compute Mode](#compute-mode) below.
+
+Mixed `@compute` + `@fragment`, or more than one `@compute`, are rejected.
+WESL extensions are supported in both modes (imports, conditional compilation).
 
 Standard uniforms are available via `env::u`:
 
@@ -221,6 +230,63 @@ player.pause();
 player.rewind();
 player.play();
 ```
+
+## Compute Mode
+
+When your shader has exactly one `@compute` entry point (and no `@fragment`),
+`wgsl-play` switches to compute mode. It dispatches the compute shader once on
+build, reads back every `@buffer`, and renders one HTML table per buffer in
+place of the canvas.
+
+```html
+<wgsl-play>
+  <script type="text/wesl">
+    @buffer var<storage, read_write> result: array<f32, 8>;
+
+    @compute @workgroup_size(8)
+    fn main(@builtin(global_invocation_id) id: vec3u) {
+      result[id.x] = f32(id.x * id.x);
+    }
+  </script>
+</wgsl-play>
+```
+
+### Dispatch
+
+Dispatch is **always a single workgroup** (`dispatchWorkgroups(1, 1, 1)`). Use
+`@workgroup_size` to control the number of threads. The shader re-dispatches:
+
+- On every build (e.g. when the source changes).
+- When an `@uniforms` slider value changes.
+- When the user clicks the refresh button in the controls.
+
+In compute mode, play/pause and rewind are hidden -- compute mode is not
+animation-driven, and the time-related auto values (`time`, `frame`,
+`delta_time`) stay zero.
+
+### Results Tables
+
+Each `@buffer` is rendered as a table:
+
+- An `array<T, N>` produces N rows of `T`.
+- A struct row gets one column per field.
+- A non-array buffer produces a single row.
+
+Tables are truncated to 256 rows by default with a "show all" link.
+
+The following are **not supported** for the results table and are rejected at
+runtime:
+
+- Runtime-sized arrays (`array<T>` with no length).
+- Matrix element types (e.g. `array<mat4x4f, N>`).
+- Element types other than `f32` / `i32` / `u32` scalars, vectors of those, or
+  structs of those.
+
+### Restrictions
+
+- `@texture` and `@sampler` are not yet supported in compute mode.
+- All other annotations (`@buffer`, `@uniforms`, `@range`, `@color`, `@toggle`,
+  `@auto`) work the same as in fragment mode.
 
 ## Multi-file Shaders
 
