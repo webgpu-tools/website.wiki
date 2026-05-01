@@ -1,8 +1,5 @@
-We hold regular meetings on [Discord](https://discord.gg/5UhkaSu4dt). Attendance is open to everyone. There is no particular schedule, it happens roughly every two weeks currently. Meetings are announced in advance in the **Announcements** page of the Discord server.
+# This page has moved
 
-We publish the meetings minutes here.
+The WESL documentation now lives at **https://wesl-lang.dev/docs/Meetings**.
 
-(dates are YYYY-MM-DD)
-
-* [2024-09-19](2024-09-19)
-* [2024-10-09](2024-10-09)
+Please update your bookmarks. This wiki is no longer maintained — all edits now happen via pull requests against [wgsl-tooling-wg/website](https://github.com/wgsl-tooling-wg/website).

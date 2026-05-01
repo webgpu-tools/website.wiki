@@ -1,11 +1,5 @@
-# imports
+# This page has moved
 
-(TODO)
+The WESL documentation now lives at **https://wesl-lang.dev/docs/Reference**.
 
-# Generics
-
-(TODO)
-
-# Conditional Translation
-
-(TODO)
+Please update your bookmarks. This wiki is no longer maintained — all edits now happen via pull requests against [wgsl-tooling-wg/website](https://github.com/wgsl-tooling-wg/website).

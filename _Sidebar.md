@@ -1,16 +1,4 @@
-# For End-Users
+**Documentation has moved →**
+[wesl-lang.dev](https://wesl-lang.dev/)
 
-- ### [Home - Welcome! 👋](Home)
-- ### [Getting Started (Rust)](Getting-Started-Rust)
-- ### [Getting Started (JavaScript)](Getting-Started-JavaScript)
-- ### [Writing Shaders](Writing-Shaders)
-- ### [Publishing Packages](Publishing-Packages)
-- ### [Advanced Concepts](Advanced-Concepts)
-- ### [Examples](Code-Examples)
-- ### [Reference](Reference)
-
-# For Contributors
-
-- ### [Contributing](Contributing)
-- ### [Design](Design)
-- ### [Meetings](Meetings)
+This wiki is no longer maintained.
